@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>CV Builder test model</title>
+<meta name="claude:search" content="A clickable test model of a free CV builder in Arabic and English, for any profession. A person picks a template, fills in sections, changes the font, text size, colour and layout, and sees the page change. Blue form beside a white CV page, for phone and computer. It saves nothing and makes no files. Also: resume maker prototype, resume templates editor.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Markazi+Text:wght@400;600;700&amp;display=swap">
+<style>
+:root{--blue:#9FD2FF;--pale:#E8F4FF;--navy:#10264A;--navy2:#28426E;--ink:#15171C;--desk:#E1E3E4;--sub:#565C68;--line:#DDE3EC;--edge:#76839A;--coral:#FF9E87;--red:#A3190F;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body,#root{height:100%}
+body{margin:0;background:var(--blue);color:var(--navy);font:400 16px/1.5 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit;margin:0}
+button{cursor:pointer;background:none;border:0;padding:0;border-radius:6px;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.38}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+h1,h2{font-family:'Markazi Text','IBM Plex Sans Arabic',serif;font-weight:600;line-height:1.1;margin:0}
+p,ul,fieldset,legend{margin:0;padding:0;border:0}
+ul{list-style:none}
+small{font-size:14px;color:var(--sub)}
+em{font-style:normal;justify-self:start;background:var(--coral);color:var(--ink);font-size:13px;line-height:1.5;border-radius:4px;padding:1px 8px}
+.ic{display:block;flex:none}
+[dir=rtl] .ic-back{transform:scaleX(-1)}
+
+.app{height:100%;display:flex;flex-direction:column}
+.note{background:var(--navy);color:#fff;font-size:13px;line-height:1.35;padding:5px 16px;text-align:center;flex:none}
+.top{display:flex;align-items:center;gap:4px;min-height:60px;padding:0 10px;background:#fff;flex:none}
+.gap{flex:1}
+.sq{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.sq:hover:enabled,.link:hover{background:var(--pale)}
+.brand{font:600 25px/44px 'Markazi Text','IBM Plex Sans Arabic',serif;padding:0 8px;white-space:nowrap}
+.lang{min-height:44px;padding:0 10px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.go,.alt{min-height:44px;padding:0 20px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;text-align:center}
+.go{background:var(--navy);color:#fff}
+.go:hover:enabled{background:var(--navy2)}
+.alt{background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy);cursor:pointer}
+.alt:hover{background:var(--pale)}
+.big{min-height:56px;font-size:18px}
+.wideb{width:100%;min-height:52px}
+.link{min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:5px}
+
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.wide .body{flex-direction:row}
+.panel{flex:1;min-height:0;overflow:auto;background:var(--blue);overscroll-behavior:contain}
+.wide .panel{flex:0 0 clamp(400px,37vw,500px)}
+.pvw{flex:1;min-height:0;position:relative;display:flex;background:var(--desk)}
+.pvw.half{flex:0 0 43%}
+.pv{flex:1;overflow:auto;overscroll-behavior:contain}
+.pv:focus-visible{outline-offset:-3px}
+.in{display:grid;justify-items:center;width:max-content;min-width:100%}
+.pages{display:grid;gap:18px}
+.pg,.mini{position:relative;direction:ltr;background:#fff;box-shadow:0 1px 4px rgba(16,38,74,.24)}
+.pg+.pg{margin-top:0}
+.no2{position:absolute;bottom:-19px;left:0;right:0;text-align:center;font-size:13px;line-height:19px;color:#3B4250}
+.pages:has(.no2){gap:26px;padding-bottom:14px}
+.zoom{position:absolute;bottom:14px;inset-inline-end:14px;min-height:44px;padding:0 18px;background:var(--navy);color:#fff;font-weight:600}
+.tabs{display:flex;background:#fff;flex:none}
+.tabs button{display:flex;align-items:center;gap:8px;font-weight:500;border-radius:0}
+.narrow .tabs{border-top:1px solid var(--line)}
+.narrow .tabs button{flex:1;flex-direction:column;gap:2px;font-size:14px;line-height:1.2;padding:9px 4px 10px;min-height:62px;justify-content:center}
+.narrow .tabs [aria-current]{background:var(--navy);color:#fff}
+.wide .tabs{gap:4px;margin-inline-start:12px}
+.wide .tabs button{min-height:44px;padding:0 16px;border-radius:6px}
+.wide .tabs button:hover{background:var(--pale)}
+.wide .tabs [aria-current]{background:var(--blue)}
+.bar{display:flex;gap:10px;padding:10px 16px;background:#fff;border-top:1px solid var(--line);flex:none}
+.bar .go{flex:2;min-height:52px}
+.bar .alt{flex:1;min-height:52px}
+
+.list,.fm{display:grid;gap:12px;padding:16px;max-width:680px;margin:0 auto}
+.cards{display:grid;gap:12px}
+.card{background:#fff;border-radius:6px;display:block}
+.card.held{box-shadow:0 0 0 3px var(--navy)}
+.ch{display:flex;align-items:center;min-height:54px;padding-inline-end:4px}
+.ch h2{flex:1;font-size:24px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ch h2 small{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:400}
+.ch input{flex:1;height:44px}
+.grip{width:40px;height:48px;display:grid;place-items:center;color:var(--edge);cursor:grab;touch-action:none;flex:none}
+.held .grip{cursor:grabbing}
+.row{display:flex;align-items:center;width:100%;text-align:start;padding:9px 16px;border-top:1px solid var(--line);border-radius:0;min-height:50px}
+.row:hover,.mecard:hover{background:var(--pale)}
+.card>.row:last-child{border-radius:0 0 6px 6px}
+.w{display:grid;gap:2px;flex:1;line-height:1.4}
+.w b{font-weight:600}
+.w small{display:flex;flex-wrap:wrap;gap:0 14px;overflow-wrap:anywhere}
+.cut{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.off .w>b,.off .w>span,.card.off h2{color:#586780}
+.addt{display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips bdi{background:var(--pale);border-radius:4px;padding:2px 10px}
+.mecard{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;text-align:start}
+.mecard b{font:600 24px/1.15 'Markazi Text','IBM Plex Sans Arabic',serif}
+.mecard img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.menu{display:flex;flex-wrap:wrap;gap:8px;padding:2px 16px 14px}
+.menu button,.moreb button,.left button,.ask button{min-height:44px;padding:0 14px;background:var(--pale);font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.menu button:hover:enabled,.moreb button:hover{background:var(--blue)}
+.menu .del{color:var(--red)}
+.left,.ask{background:#fff;border-radius:6px;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;box-shadow:inset 0 0 0 2px var(--coral)}
+.left span{flex:1;min-width:150px;font-weight:500}
+.left button,.ask button{background:var(--navy);color:#fff}
+.ask{display:grid;justify-items:start}
+
+.fh{display:flex;align-items:center;gap:4px}
+.fh h2{font-size:30px;outline:0}
+.narrow .fh{margin:-6px 0 -4px;margin-inline-start:-8px}
+.box{background:#fff;border-radius:6px;padding:16px;display:grid;gap:14px}
+.f{display:grid;gap:5px;align-content:start}
+.f>span,.f legend,.lays>div>span{font-size:15px;font-weight:500}
+input:not([type=checkbox]):not([type=file]),select,.rt{width:100%;min-height:48px;border:1.5px solid var(--edge);border-radius:6px;background:#fff;padding:0 12px;font-size:16px}
+input:focus-visible,select:focus-visible{outline-offset:0}
+[dir=rtl] input[dir=ltr]{text-align:right}
+select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2310264A' stroke-width='2.2'%3E%3Cpath d='M2 4l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;padding-inline-end:32px}
+[dir=rtl] select{background-position:left 12px center}
+select:disabled{opacity:.45}
+.when{grid-template-columns:1.25fr 1fr;gap:5px 8px}
+.when legend{margin-bottom:5px}
+.dates{display:grid;gap:14px}
+.tick{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.tick input{width:24px;height:24px;margin:0;accent-color:var(--navy);flex:none}
+.tick span{display:grid}
+.tick.no{opacity:.6;cursor:default}
+.with,.li{display:flex;align-items:flex-end;gap:4px}
+.with .f{flex:1}
+.li{align-items:flex-start;padding:5px 0}
+.box .li+.li{border-top:1px solid transparent}
+.li .grip{margin-inline-start:-10px;width:34px}
+.li>.sq{margin-top:2px}
+.quiet>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lvs{border-bottom:1px solid var(--line);padding-bottom:6px}
+.lw{flex:1;display:grid;gap:8px}
+.li.held{box-shadow:0 0 0 3px var(--navy);border-radius:6px}
+.rt{padding:0;overflow:hidden}
+.rt:focus-within{outline:3px solid var(--navy)}
+.tb{display:flex;gap:4px;padding:3px;background:#F2F6FB;border-bottom:1px solid var(--line)}
+.tb button{min-height:44px;padding:0 14px;font-size:15px}
+.tb .bold{font-weight:700}.tb .italic{font-style:italic}
+.tb [aria-pressed=true]{background:var(--navy);color:#fff}
+.ed{min-height:132px;padding:12px 14px;outline:0;overflow-wrap:anywhere;cursor:text}
+.ed ul{list-style:disc;padding-inline-start:20px}.ed ol{margin:0;padding-inline-start:22px}
+.photo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.photo img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.pick2{position:relative;overflow:hidden}
+.pick2 input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.pick2:focus-within{outline:3px solid var(--navy);outline-offset:2px}
+.err{color:var(--red);font-weight:500}
+.moreb{display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
+.moreb legend{font-size:15px;font-weight:500;margin-bottom:6px}
+.box .menu{padding:4px 0 0;border-top:1px solid var(--line);padding-top:14px}
+
+.dz{height:100%;display:flex;flex-direction:column}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;flex:none;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills button,.seg button,.fonts button,.heads button{min-height:44px;padding:0 15px;background:#fff;flex:none;font-weight:500}
+[aria-pressed=true]{background:var(--navy)!important;color:#fff!important}
+[aria-pressed=true] small{color:#fff}
+.grb{flex:1;min-height:0;overflow:auto;padding:4px 14px 18px}
+.gr{padding:16px;display:grid;gap:12px}
+.gr h2{font-size:24px}
+.card .seg button,.card .fonts button,.card .heads button,.card .step button{background:var(--pale)}
+.card button:hover:enabled{background:#D3EAFF}
+.sheetb{display:grid;gap:7px;justify-items:center;align-content:start;line-height:1.3;padding:6px;background:none!important}
+.sheetb b{font-weight:500}
+.sheetb:hover .mini{box-shadow:0 0 0 3px var(--navy2)}
+.sheetb[aria-pressed=true]{color:var(--navy)!important}
+.sheetb[aria-pressed=true] .mini{box-shadow:0 0 0 4px var(--navy)}
+.sheetb[aria-pressed=true] b{font-weight:700}
+.mini{overflow:hidden}
+.tpls{display:flex;gap:6px;overflow-x:auto;padding:2px}
+.tpls .sheetb{flex:none}
+.wide .tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px 4px;overflow:visible}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:8px}
+.fonts button{min-height:60px;line-height:1.35;display:grid;place-content:center;font-weight:400;padding:4px 8px}
+.fonts small{font:400 13px/1.2 'IBM Plex Sans Arabic',sans-serif}
+.steps{display:grid}
+.step{display:flex;align-items:center;gap:6px;min-height:56px}
+.step>span{flex:1;font-weight:500}
+.step button{width:44px;height:44px;background:#fff;font-size:24px;line-height:1;flex:none}
+.step output{min-width:64px;text-align:center;font-variant-numeric:tabular-nums;font-weight:500}
+.cols{display:flex;flex-wrap:wrap;gap:6px}
+.cols button{width:52px;height:52px;display:grid;place-items:center;background:none!important}
+.cols i{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.cols [aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--navy)}
+.heads{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.heads button{display:grid;gap:8px;padding:10px 12px;align-content:space-between;text-align:start}
+.heads .demo{background:#fff;color:var(--ink);border-radius:3px;padding:8px 10px;font:700 15px/1.3 'IBM Plex Sans Arabic',sans-serif;min-height:46px;display:grid;align-items:center}
+.lays{display:grid;gap:16px}
+.lays>div{display:grid;gap:7px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+
+dialog{border:0;padding:0;border-radius:8px;width:min(520px,calc(100vw - 24px));max-height:calc(100% - 24px);color:var(--navy);background:#fff;overflow:auto}
+dialog::backdrop{background:rgba(16,38,74,.6)}
+.dg{padding:14px 18px 20px;display:grid;gap:12px}
+.dh{display:flex;align-items:center;justify-content:space-between}
+.dh h2{font-size:30px;outline:0}
+.kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.kinds button{min-height:52px;background:var(--pale);padding:6px 12px;display:flex;align-items:center;gap:10px;text-align:start;font-weight:500;line-height:1.3}
+.kinds button:hover{background:var(--blue)}
+.keepf{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.toast{position:fixed;z-index:9;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:6px;padding:4px 8px 4px 18px;padding-inline:18px 8px;display:flex;align-items:center;gap:8px;min-height:52px;width:max-content;max-width:calc(100vw - 24px);line-height:1.35}
+.toast button{min-height:44px;padding:0 14px;font-weight:600;text-decoration:underline;text-underline-offset:5px;color:var(--blue)}
+
+.scroll{flex:1;overflow:auto;background:var(--blue)}
+.hero{display:grid;gap:30px;padding:26px 16px 40px}
+.say{display:grid;gap:12px;align-content:start}
+.say h1{font-size:44px;line-height:1;margin-bottom:8px;text-wrap:balance}
+.home .toast{bottom:16px}
+.hero.under{padding-bottom:96px!important}
+.shelf{display:grid;gap:26px}
+.shelf>section>h2{font-size:26px;margin-bottom:10px}
+.shelf>section>ul{display:flex;flex-wrap:wrap;gap:14px 10px}
+.shelf .sheetb{padding:0 0 4px;gap:2px;width:100%;overflow-wrap:anywhere}
+.shelf .mini{margin-bottom:8px}
+.shelf .sheetb b{font-weight:600}
+.two{display:flex;justify-content:center}
+.two button{min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:5px}
+.wide .hero{grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,90px);max-width:1240px;margin:0 auto;padding:56px 40px 60px}
+.wide .say{max-width:470px;padding-top:44px}
+.wide .say h1{font-size:clamp(44px,5.3vw,68px);margin-bottom:16px}
+.wide .shelf>section>ul{gap:24px}
+.pick{padding:24px 16px 40px;max-width:1240px;margin:0 auto}
+.pick h1{font-size:40px}
+.pick>p{margin:6px 0 20px}
+.grid{display:flex;flex-wrap:wrap;gap:24px 20px}
+.grid .sheetb{padding:0}
+.wide .pick{padding:40px 40px 60px}
+.wide .pick h1{font-size:52px}
+
+/* ---------- the CV page ---------- */
+.sheet{position:absolute;top:0;left:0;width:794px;height:1123px;overflow:hidden;background:#fff;color:#15171C;transform-origin:0 0;font-size:var(--fs);line-height:var(--lh);text-align:start}
+.sheet *{overflow-wrap:break-word}
+.win{position:absolute;overflow:hidden}
+.flow{position:absolute;left:12px;top:6px;column-gap:40px;column-fill:auto}
+.back{position:absolute;bottom:0;background:#EEF1F4;background:color-mix(in srgb,var(--c) 11%,#fff)}
+.back.full{background:var(--c)}
+.sheet section+section,.sheet .ph+section{margin-top:var(--sg)}
+.sheet h1{font-family:var(--hf);font-size:var(--nz);font-weight:700;line-height:1.25}
+.sheet[dir=rtl] h1{line-height:1.5}
+.job{font-size:var(--jz);line-height:1.4}
+.sheet .no{color:#6B7482;font-weight:400}
+.sheet h2{font-family:var(--hf);font-size:var(--hz);font-weight:700;line-height:1.35;margin-bottom:calc(var(--fs)*.45)}
+.hs-line{color:var(--c);border-bottom:1.5px solid var(--c);padding-bottom:2px}
+.hs-over{border-top:2px solid var(--c);padding-top:4px}
+.hs-short>span::after{content:"";display:block;width:2.200em;height:3px;background:var(--c);margin-top:3px}
+.hs-box{background:#EEF1F4;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);padding:3px 10px}
+.hs-mid{display:flex;align-items:center;gap:14px;color:var(--c)}
+.hs-mid::before,.hs-mid::after{content:"";flex:1;border-top:1px solid;opacity:.6}
+.hs-plain,.hs-margin{color:var(--c)}
+.demo .hs-short{color:var(--ink)}
+.hd{position:absolute;display:flex;align-items:center;gap:24px}
+.hd .tx{flex:1}
+.hd-start,.hd-band{flex-direction:row-reverse}
+.hd-center{flex-direction:column;text-align:center;gap:10px}
+.hd-center .tx{width:100%}
+.hd-center .ct{justify-content:center}
+.hd-split .tx{flex:1 1 54%}
+.hd-split .ct{flex:0 1 auto;max-width:42%;margin:0}
+.hd-split .ct>span{overflow-wrap:anywhere}
+.hd-band{background:var(--c);color:#fff}
+.hd-start h1,.hd-split h1{color:var(--c)}
+.ph{width:calc(var(--fs)*7.200);height:calc(var(--fs)*7.200);object-fit:cover;flex:none;border-radius:50%;display:block}
+.ph.square{border-radius:4px}
+.side .ph{width:132px;height:132px;margin:0 auto}
+.ct{display:flex;flex-wrap:wrap;gap:1px 20px;margin-top:5px;color:#39404C}
+.ct>span{display:inline-flex;align-items:flex-start;gap:7px}
+.ct>span>.ic{margin-top:calc((var(--fs)*var(--lh) - 13px)/2)}
+.ct .ic{color:var(--c)}
+.ct.col{flex-flow:column nowrap;gap:3px}
+.hd-band .ct,.hd-band .ct .ic,.side.full,.side.full .ct,.side.full .ct .ic,.side.full .d,.side.full .b,.side.full small{color:#fff}
+.side.full h2{color:#fff;border-color:rgba(255,255,255,.55)}
+.side.full .hs-short>span::after{background:#fff}
+.side.full .hs-box{background:rgba(255,255,255,.16)}
+.side .ct{margin:0}
+.side .ct span,.side li,.side .fx{overflow-wrap:anywhere}
+.keep,.eh{display:flow-root;break-inside:avoid}
+.tied{break-after:avoid}
+.x{orphans:2;widows:2}
+.hm-1 .main .solo{height:0}
+.sheet section>.en:not(.on2){margin-top:calc(var(--sg)*.6)}
+.r{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
+.r b{font-weight:700}
+.r .d{flex:none}
+.d{color:#4C5462;white-space:nowrap}
+.b{color:#2B313B}
+.fx{display:flex;flex-wrap:wrap;gap:0 18px;color:#39404C;overflow-wrap:anywhere}
+.x p{margin:0}
+.x ul,.x ol{margin:0;padding-inline-start:1.250em}
+.x ul{list-style:disc}
+.x li{break-inside:avoid}
+.x li:last-child:not(:first-child){break-before:avoid}
+.x li::marker{color:var(--c)}
+.side.full li::marker{color:#fff}
+.ls{display:grid;grid-template-columns:1fr 1fr;gap:1px 26px;break-inside:avoid}
+.ls.one{grid-template-columns:1fr;gap:3px}
+.ls li{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.ls.one li{justify-content:space-between}
+.sheet small{font-size:.92em;color:#4C5462}
+.tg{display:flex;flex-wrap:wrap;gap:7px;padding-top:2px}
+.tg>span{border:1px solid var(--c);border-radius:3px;padding:1px 10px;display:inline-flex;align-items:baseline;gap:7px}
+.hm-1 .main section{padding-inline-start:166px}
+.hm-1 .main h2{width:146px;margin-bottom:0;line-height:1.2}
+.hm-1[dir=ltr] .main h2{float:left;margin-left:-166px}
+.hm-1[dir=rtl] .main h2{float:right;margin-right:-166px}
+.dt-start .main .en{padding-inline-start:158px}
+.dt-start .main .own{width:146px;white-space:normal}
+.own span{white-space:nowrap}
+.dt-start[dir=ltr] .main .own{float:left;margin-left:-158px}
+.dt-start[dir=rtl] .main .own{float:right;margin-right:-158px}
+.gh h2{opacity:.65}
+.gh i{display:block;height:.55em;margin-top:.8em;background:#E3E7ED;border-radius:2px}
+.gh i:nth-of-type(2){width:88%}.gh i:nth-of-type(3){width:62%}
+.side.full .gh i{background:rgba(255,255,255,.25)}
+.live .hit{cursor:pointer}
+.live .hit:hover{background:var(--pale);box-shadow:0 0 0 6px var(--pale)}
+.sheet .on,.live .on:hover{background:var(--blue);box-shadow:0 0 0 6px var(--blue)}
+.side.full .hit:hover,.live .hd-band:hover{background:rgba(255,255,255,.12);box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.live .hd-band:hover{background:var(--c);box-shadow:inset 0 0 0 5px var(--pale)}
+.side.full .on,.live .side.full .on:hover{background:rgba(255,255,255,.26);box-shadow:0 0 0 6px rgba(255,255,255,.26)}
+.sheet .hd-band.on{background:var(--c);box-shadow:inset 0 0 0 7px var(--blue)}
+@media (max-height:480px){.note{display:none}.narrow .tabs button{flex-direction:row;min-height:48px;gap:8px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.stackb{display:grid;gap:10px}
+.grb{display:grid;gap:12px;align-content:start}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script>
+/* Everything that can grow later is a list in this part: sections, templates, fonts, colours.
+   A new template or section is one new line here. Every text is [Arabic, English]. */
+
+const LEVEL = [['اللغة الأم', 'Native'], ['ممتاز', 'Fluent'], ['جيد جداً', 'Very good'], ['جيد', 'Good'], ['مبتدئ', 'Basic']];
+const SKILL = [['خبير', 'Expert'], ['متقدم', 'Advanced'], ['متوسط', 'Intermediate'], ['مبتدئ', 'Beginner']];
+
+/* t name, add button, a first line, b second line, c city, d dates (1 one date, 2 from and to), x details, f another kind of form, lv levels, lvs levels are shown from the start, side stands in the side column */
+const KINDS = {
+  about: { t: ['نبذة مهنية', 'Profile'], f: 'text' },
+  work: { t: ['الخبرة العملية', 'Work experience'], add: ['إضافة وظيفة', 'Add a job'], a: ['المسمى الوظيفي', 'Job title'], b: ['جهة العمل', 'Employer'], c: 1, d: 2, x: 1 },
+  edu: { t: ['التعليم', 'Education'], add: ['إضافة شهادة', 'Add a degree'], a: ['الشهادة أو التخصص', 'Degree or subject'], b: ['الجامعة أو المدرسة', 'University or school'], c: 1, d: 2, x: 1 },
+  skills: { t: ['المهارات', 'Skills'], add: ['إضافة مهارة', 'Add a skill'], a: ['المهارة', 'Skill'], f: 'list', lv: SKILL, side: 1 },
+  langs: { t: ['اللغات', 'Languages'], add: ['إضافة لغة', 'Add a language'], a: ['اللغة', 'Language'], f: 'list', lv: LEVEL, lvs: 1, side: 1 },
+  certs: { t: ['الشهادات والتراخيص', 'Certificates and licences'], add: ['إضافة شهادة أو ترخيص', 'Add a certificate or licence'], a: ['اسم الشهادة أو الترخيص', 'Certificate or licence'], b: ['جهة الإصدار', 'Issued by'], d: 1, link: 1, x: 1 },
+  projects: { t: ['المشاريع', 'Projects'], add: ['إضافة مشروع', 'Add a project'], a: ['اسم المشروع', 'Project name'], b: ['الدور في المشروع', 'Your role'], d: 2, link: 1, x: 1 },
+  courses: { t: ['الدورات', 'Courses'], add: ['إضافة دورة', 'Add a course'], a: ['اسم الدورة', 'Course name'], b: ['الجهة', 'Given by'], d: 1, x: 1 },
+  pubs: { t: ['الأبحاث والمنشورات', 'Publications'], add: ['إضافة بحث', 'Add a publication'], a: ['العنوان', 'Title'], b: ['جهة النشر', 'Published in'], d: 1, link: 1, x: 1 },
+  vol: { t: ['العمل التطوعي', 'Volunteering'], add: ['إضافة عمل تطوعي', 'Add volunteer work'], a: ['الدور', 'Role'], b: ['الجهة', 'Organisation'], c: 1, d: 2, x: 1 },
+  awards: { t: ['الجوائز', 'Awards'], add: ['إضافة جائزة', 'Add an award'], a: ['اسم الجائزة', 'Award'], b: ['الجهة', 'Given by'], d: 1, x: 1 },
+  members: { t: ['العضويات', 'Memberships'], add: ['إضافة عضوية', 'Add a membership'], a: ['الجهة', 'Organisation'], b: ['الدور', 'Role'], d: 2 },
+  refs: { t: ['المراجع', 'References'], add: ['إضافة شخص', 'Add a person'], a: ['الاسم', 'Name'], b: ['الوظيفة وجهة العمل', 'Job and employer'], ct: 1 },
+  hobbies: { t: ['الاهتمامات', 'Interests'], add: ['إضافة اهتمام', 'Add an interest'], a: ['الاهتمام', 'Interest'], f: 'list', side: 1 },
+  own: { t: ['قسم آخر', 'Another section'], add: ['إضافة بند', 'Add an item'], a: ['العنوان', 'Title'], b: ['السطر الثاني', 'Second line'], c: 1, d: 2, link: 1, x: 1 }
+};
+
+/* personal details people add only if they want. w: words, different in each language. The others are facts, typed once */
+const MORE = {
+  linkedin: { t: ['لينكدإن', 'LinkedIn'], ltr: 1 },
+  web: { t: ['موقع أو رابط', 'Website or link'], ltr: 1 },
+  birth: { t: ['تاريخ الميلاد', 'Date of birth'], date: 1, tag: 1 },
+  nation: { t: ['الجنسية', 'Nationality'], w: 1, tag: 1 },
+  marital: { t: ['الحالة الاجتماعية', 'Marital status'], w: 1, tag: 1 },
+  army: { t: ['الخدمة العسكرية', 'Military service'], w: 1, tag: 1 },
+  drive: { t: ['رخصة القيادة', 'Driving licence'], w: 1, tag: 1 },
+  licence: { t: ['رقم الترخيص المهني', 'Professional licence number'], ltr: 1, tag: 1 },
+  other: { t: ['بيان آخر', 'Another detail'], w: 1 }
+};
+
+/* key, family at Google Fonts, name on the screen, how much bigger it is drawn so that all fonts look the same size, a font people know */
+const FONTS = [
+  [['plex', 'IBM Plex Sans Arabic', 'بلكس', 1], ['cairo', 'Cairo', 'القاهرة', .96], ['tajawal', 'Tajawal', 'تجوال', 1.08], ['almarai', 'Almarai', 'المراعي', .98],
+    ['kufi', 'Noto Kufi Arabic', 'كوفي', .88], ['readex', 'Readex Pro', 'ريدكس', .94], ['alexandria', 'Alexandria', 'الإسكندرية', .9], ['vazir', 'Vazirmatn', 'وزير', .98],
+    ['messiri', 'El Messiri', 'المسيري', 1.04], ['naskh', 'Noto Naskh Arabic', 'نسخ', 1.02], ['amiri', 'Amiri', 'أميري', 1.12], ['markazi', 'Markazi Text', 'مركزي', 1.26]],
+  [['plexe', 'IBM Plex Sans', 'IBM Plex Sans', 1], ['source', 'Source Sans 3', 'Source Sans', 1.07], ['lato', 'Lato', 'Lato', 1.02], ['opens', 'Open Sans', 'Open Sans', .96],
+    ['roboto', 'Roboto', 'Roboto', 1], ['mont', 'Montserrat', 'Montserrat', .93], ['carlito', 'Carlito', 'Carlito', 1.1, 'Calibri'], ['arimo', 'Arimo', 'Arimo', .98, 'Arial'],
+    ['tinos', 'Tinos', 'Tinos', 1.08, 'Times New Roman'], ['lora', 'Lora', 'Lora', 1], ['garamond', 'EB Garamond', 'EB Garamond', 1.14], ['merri', 'Merriweather', 'Merriweather', .92]]
+];
+
+const COLOURS = [['#15171C', ['أسود', 'Black']], ['#3B4657', ['رمادي', 'Grey']], ['#17375E', ['كحلي', 'Navy']], ['#1B5DB8', ['أزرق', 'Blue']], ['#0B6E75', ['أزرق مخضر', 'Teal']],
+  ['#0B5A4A', ['أخضر', 'Green']], ['#5A3E85', ['بنفسجي', 'Purple']], ['#7A1F3D', ['نبيتي', 'Burgundy']], ['#B3261E', ['أحمر', 'Red']], ['#8A3B12', ['بني', 'Brown']]];
+
+/* What a template can say. Each value is also a choice in the Design tab.
+   cols columns, at where the side column stands, sc its colour, head top of the page, hs section titles, date, df date form, sk skills, ph photo, ic small icons,
+   c colour, fa Arabic font, fe English font, ha and he fonts of the name and the titles (empty: the same font), ts text size in points, hz and nz how much bigger titles and the name are, lh line, sg space between sections, mx and my margins in mm */
+const BASE = { cols: 1, at: 'start', sc: 'none', head: 'start', hs: 'line', date: 'end', df: 'my', sk: 'line', ph: 'round', ic: 0, c: '#17375E', fa: 'plex', fe: 'plexe', ha: '', he: '', ts: 10.5, hz: 3, nz: 14, lh: 1.5, sg: 16, mx: 18, my: 16 };
+const TPLS = [
+  { k: 'clear', t: ['واضح', 'Clear'], v: { ic: 1 } },
+  { k: 'colour', t: ['عمود ملوّن', 'Colour column'], v: { cols: 2, sc: 'full', hs: 'short', sk: 'list', ic: 1, fa: 'cairo', fe: 'mont', ts: 10, nz: 16, mx: 16, my: 15 } },
+  { k: 'classic', t: ['كلاسيكي', 'Classic'], v: { head: 'center', hs: 'mid', c: '#15171C', fa: 'amiri', fe: 'tinos', nz: 13, lh: 1.4, sg: 9, my: 12, ph: 'square' } },
+  { k: 'band', t: ['شريط علوي', 'Top band'], v: { head: 'band', hs: 'short', sk: 'tags', ic: 1, c: '#7A1F3D', fa: 'almarai', fe: 'opens', my: 14 } },
+  { k: 'soft', t: ['عمود هادئ', 'Soft column'], v: { cols: 2, at: 'end', sc: 'soft', hs: 'over', sk: 'list', ic: 1, c: '#0B6E75', fa: 'tajawal', fe: 'lato', mx: 16 } },
+  { k: 'margin', t: ['عناوين جانبية', 'Side titles'], v: { hs: 'margin', c: '#15171C', fa: 'markazi', fe: 'garamond', nz: 20, sg: 20, ph: 'square' } },
+  { k: 'dates', t: ['تواريخ جانبية', 'Dates first'], v: { date: 'start', hs: 'box', sk: 'tags', c: '#8A3B12', fa: 'readex', fe: 'source', sg: 13, my: 14, ph: 'square' } },
+  { k: 'pair', t: ['عمودان', 'Two columns'], v: { cols: 2, at: 'end', hs: 'line', sk: 'list', c: '#0B5A4A', fa: 'vazir', fe: 'carlito', ic: 1 } },
+  { k: 'compact', t: ['مضغوط', 'Compact'], v: { head: 'split', hs: 'over', c: '#3B4657', fa: 'naskh', fe: 'arimo', ts: 9.5, nz: 12, hz: 2, lh: 1.4, sg: 11, mx: 14, my: 12 } },
+  { k: 'plain', t: ['بسيط', 'Simple'], v: { hs: 'plain', date: 'below', c: '#1B5DB8', fa: 'alexandria', fe: 'roboto', hz: 3, nz: 16, lh: 1.4, sg: 13, mx: 22, my: 14 } }
+];
+
+const MONTHS = [['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+  ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']];
+
+/* the texts of the screens */
+const TX = {
+  app: ['منشئ السيرة', 'CV Builder'], lang: ['English', 'العربية'],
+  note: ['نموذج للتجربة: لا يحفظ شيئاً ولا يُنشئ ملفات', 'Test model: it saves nothing and makes no files'],
+  h1: ['سيرتك الذاتية بالشكل المناسب لك', 'Your CV, the way you want it'],
+  free: ['مجاناً وبلا حساب، والسيرة تبقى على جهازك', 'Free, no account, and your CV stays on your device'],
+  fresh: ['سيرة جديدة', 'New CV'], file: ['فتح ملف محفوظ', 'Open a saved file'], mine: ['سيرك الذاتية', 'Your CVs'], ex: ['أمثلة للتجربة', 'Examples to try'], noname: ['بلا اسم', 'No name yet'],
+  copy: ['نسخة', 'Copy'], del: ['حذف', 'Delete'], pick: ['اختيار القالب', 'Choose a template'], pick2: ['يمكن تغييره في أي وقت، والمكتوب يبقى كما هو', 'You can change it at any time. What you wrote stays'],
+  home: ['السير الذاتية', 'Your CVs'], content: ['المحتوى', 'Content'], design: ['التصميم', 'Design'], view: ['المعاينة', 'Preview'], dl: ['تنزيل', 'Download'], undo: ['تراجع', 'Undo'], redo: ['إعادة', 'Redo'],
+  me: ['البيانات الشخصية', 'Personal details'], name: ['الاسم الكامل', 'Full name'], job: ['المسمى الوظيفي', 'Job title'], mail: ['البريد الإلكتروني', 'Email'], tel: ['الهاتف', 'Phone'], city: ['المدينة', 'City'],
+  photo: ['الصورة', 'Photo'], phAdd: ['إضافة صورة', 'Add a photo'], phNew: ['تغيير', 'Change'], phOff: ['إزالة', 'Remove'], phBad: ['لا يمكن فتح هذه الصورة. من الأفضل اختيار صورة JPG أو PNG.', 'This photo cannot be opened. Choose a JPG or PNG.'],
+  more: ['بيانات أخرى', 'More details'], contact: ['التواصل', 'Contact'],
+  from: ['من', 'From'], to: ['إلى', 'To'], when: ['التاريخ', 'Date'], month: ['الشهر', 'Month'], year: ['السنة', 'Year'], now: ['حتى الآن', 'Still here'], nowP: ['حتى الآن', 'Present'], link: ['رابط', 'Link'],
+  txt: ['التفاصيل', 'Details'], bold: ['غامق', 'Bold'], ital: ['مائل', 'Italic'], bul: ['نقاط', 'Bullets'], lv: ['المستوى', 'Level'], lvNo: ['بلا مستوى', 'No level'], lvOn: ['إظهار المستوى', 'Show levels'],
+  done: ['تم', 'Done'], back: ['رجوع', 'Back'], close: ['إغلاق', 'Close'], addSec: ['إضافة قسم', 'Add a section'], opt: ['خيارات', 'Options'], up: ['لأعلى', 'Up'], down: ['لأسفل', 'Down'], ren: ['تغيير الاسم', 'Rename'], hide: ['إخفاء', 'Hide'], show: ['إظهار', 'Show'],
+  toSide: ['إلى العمود الجانبي', 'To the side column'], toMain: ['إلى العمود الرئيسي', 'To the main column'], hidden: ['مخفي', 'Hidden'], secName: ['اسم القسم', 'Section name'], write: ['كتابة', 'Write'], drag: ['نقل', 'Move'],
+  gone: ['تم الحذف', 'Deleted'], none: ['غير مكتوب بالعربية بعد', 'Not in English yet'], chk: ['النص الإنجليزي تغيّر', 'The Arabic text changed'],
+  chkQ: ['تغيّر النص الإنجليزي. هل النص العربي ما زال صحيحاً؟', 'The Arabic text changed. Is the English text still right?'], chkY: ['نعم، صحيح', 'Yes, it is right'], next: ['إكمال العربية', 'Continue in English'],
+  gTpl: ['القالب', 'Template'], gFont: ['الخط', 'Font'], gSize: ['الحجم والمسافات', 'Size and spacing'], gCol: ['اللون', 'Colour'], gHead: ['عناوين الأقسام', 'Section titles'], gLay: ['التخطيط', 'Layout'],
+  like: ['', 'like '], fText: ['النص', 'Text'], fHead: ['الاسم والعناوين', 'Name and titles'], same: ['مثل النص', 'Same as the text'], mm: [' مم', ' mm'], ts: ['حجم النص', 'Text size'], hz: ['حجم العناوين', 'Title size'], nz: ['حجم الاسم', 'Name size'], lh: ['المسافة بين السطور', 'Line spacing'], sg: ['المسافة بين الأقسام', 'Space between sections'], mx: ['هامش الجانبين', 'Side margins'], my: ['الهامش أعلى وأسفل', 'Top and bottom margins'],
+  less: ['أقل', 'Less'], plus: ['أكثر', 'More'], reset: ['الرجوع إلى شكل القالب', 'Back to the template'],
+  pageOf: ['صفحة', 'Page'], of: ['من', 'of'], big: ['تكبير', 'Zoom in'], small: ['تصغير', 'Zoom out'],
+  dlT: ['تنزيل السيرة', 'Download your CV'], dlThis: ['السيرة بالعربية', 'The English CV'], dlOther: ['السيرة بالإنجليزية', 'The Arabic CV'], dlB: ['تنزيل PDF', 'Download PDF'], dlNo: ['غير مكتوبة بعد', 'Not written yet'],
+  dlNote: ['هذا نموذج للتجربة، لذلك لا يُنشأ ملف', 'This is a test model, so no file is made'], keep: ['حفظ ملف للتعديل لاحقاً', 'Save a file to edit later'], only: ['السيرة محفوظة على هذا الجهاز فقط.', 'Your CV is saved on this device only.'],
+  fileNote: ['هذا نموذج للتجربة، لذلك لا يفتح ملفات', 'This is a test model, so it opens no files']
+};
+
+/* the choices of the Design tab: field, name, [value, name] */
+const HEADS = [['line', ['خط تحت العنوان', 'Line below']], ['over', ['خط فوق العنوان', 'Line above']], ['short', ['خط قصير', 'Short line']], ['box', ['خلفية', 'Background']], ['mid', ['في الوسط', 'Centred']], ['plain', ['بلا خط', 'No line']], ['margin', ['في الهامش', 'In the margin']]];
+const LAYOUT = [
+  ['cols', ['الأعمدة', 'Columns'], [[1, ['عمود واحد', 'One']], [2, ['عمودان', 'Two']]]],
+  ['at', ['مكان العمود الجانبي', 'Side column'], [['start', ['يمين', 'Left']], ['end', ['يسار', 'Right']]], 2],
+  ['sc', ['لون العمود الجانبي', 'Side column colour'], [['none', ['بلا لون', 'None']], ['soft', ['فاتح', 'Light']], ['full', ['غامق', 'Dark']]], 2],
+  ['head', ['أعلى الصفحة', 'Top of the page'], [['start', ['أول السطر', 'At the start']], ['center', ['في الوسط', 'Centred']], ['split', ['منقسم', 'Split']], ['band', ['شريط ملوّن', 'Colour band']]]],
+  ['date', ['مكان التاريخ', 'Dates'], [['end', ['آخر السطر', 'End of the line']], ['start', ['عمود وحده', 'Own column']], ['below', ['تحت العنوان', 'Below']]]],
+  ['df', ['شكل التاريخ', 'Date form'], [['my', ['مارس 2024', 'Mar 2024']], ['num', ['03/2024', '03/2024']], ['y', ['2024', '2024']]]],
+  ['sk', ['المهارات واللغات', 'Skills and languages'], [['line', ['في سطر', 'In a line']], ['list', ['قائمة', 'List']], ['tags', ['مربعات', 'Boxes']]]],
+  ['ph', ['الصورة', 'Photo'], [['round', ['دائرة', 'Round']], ['square', ['مربع', 'Square']], ['none', ['بلا صورة', 'No photo']]]],
+  ['ic', ['رموز التواصل', 'Contact icons'], [[1, ['مع رموز', 'With icons']], [0, ['بلا رموز', 'No icons']]]]
+];
+const SIZES = [['ts', 8, 13, .5], ['hz', 0, 9, 1], ['nz', 4, 24, 1], ['lh', 1.2, 2, .1], ['sg', 6, 30, 2], ['mx', 8, 30, 2], ['my', 6, 28, 2]];
+
+/* two invented people, so that every template can be seen full */
+const pic = (bg, coat, skin, hair, path) => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="' + bg + '"/>' + path[0].replace('H', hair) +
+  '<path d="M8 100C10 76 29 69 50 69s40 7 42 31z" fill="' + coat + '"/><path d="M42 56h16v14c0 5-4 8-8 8s-8-3-8-8z" fill="' + skin + '"/><ellipse cx="50" cy="42" rx="15.5" ry="19" fill="' + skin + '"/>' + path[1].replace('H', hair) + '</svg>');
+const ul = (...x) => '<ul>' + x.map((y) => '<li>' + y + '</li>').join('') + '</ul>';
+const it = (id, a, b, more) => ({ id, a, b: b || ['', ''], c: ['', ''], x: ['', ''], from: '', to: '', now: false, link: '', tel: '', mail: '', lv: -1, off: false, chk: [0, 0], ...more });
+const sec = (id, k, more) => ({ id, k, t: ['', ''], x: ['', ''], off: false, side: !!KINDS[k].side, lvs: !!KINDS[k].lvs, items: [], chk: [0, 0], ...more });
+const EXAMPLES = () => [{
+  id: 'ex1', ex: 1, look: { tpl: 'clear', over: {} },
+  me: { photo: pic('#C7D9E8', '#24476B', '#D9A07A', '#3A2A25', ['<path d="M50 14c-17 0-24 13-23 30 .6 13 2 24-3 33h52c-5-9-3.600-20-3-33 1-17-6-30-23-30z" fill="H"/>', '<path d="M34 40c1-12 8-17 16-17s15 5 16 17c-7-1-13-5-16-10-4 6-10 9-16 10z" fill="H"/>']),
+    name: ['مريم حسن', 'Mariam Hassan'], job: ['مهندسة مدنية', 'Civil Engineer'], mail: 'mariam@example.com', tel: '0100 555 0134', city: ['القاهرة', 'Cairo'], more: [{ id: 'm1', k: 'linkedin', s: 'linkedin.com/in/example', w: ['', ''] }], chk: [0, 0] },
+  secs: [
+    sec('a1', 'about', { x: ['<p>مهندسة مدنية بخبرة ست سنوات في تنفيذ المباني السكنية والإدارية، من حصر الكميات حتى تسليم الموقع.</p>', '<p>Civil engineer with six years of experience on residential and office buildings, from quantity surveys to site handover.</p>'] }),
+    sec('a2', 'work', { items: [
+      it('w1', ['مهندسة موقع', 'Site Engineer'], ['شركة النيل للإنشاءات', 'Nile Construction'], { c: ['القاهرة', 'Cairo'], from: '2022-03', now: true, x: [ul('الإشراف على تنفيذ برج سكني من 14 دوراً', 'تنسيق العمل بين 5 مقاولين ومراجعة الجدول الزمني كل أسبوع', 'مراجعة الرسومات التنفيذية قبل بدء كل مرحلة'), ul('Supervised the construction of a 14-storey residential tower', 'Coordinated 5 contractors and reviewed the schedule every week', 'Checked the shop drawings before each stage')] }),
+      it('w2', ['مهندسة مكتب فني', 'Technical Office Engineer'], ['مكتب الدلتا الهندسي', 'Delta Engineering Office'], { c: ['المنصورة', 'Mansoura'], from: '2019-08', to: '2022-02', x: [ul('إعداد الرسومات وجداول الكميات', 'المشاركة في تصميم 3 مدارس'), ul('Prepared drawings and bills of quantities', 'Worked on the design of 3 schools')] })] }),
+    sec('a3', 'projects', { items: [it('p1', ['مبنى إداري من 6 أدوار', 'Six-storey office building'], ['مسؤولة الهيكل الخرساني', 'In charge of the concrete structure'], { from: '2023-01', to: '2024-04' })] }),
+    sec('a4', 'edu', { items: [it('e1', ['بكالوريوس الهندسة المدنية', 'BSc in Civil Engineering'], ['جامعة المنصورة', 'Mansoura University'], { from: '2014-09', to: '2019-06', x: ['<p>تقدير جيد جداً</p>', '<p>Grade: very good</p>'] })] }),
+    sec('a5', 'certs', { items: [it('c1', ['إدارة المشاريع الاحترافية (PMP)', 'Project Management Professional (PMP)'], ['معهد إدارة المشاريع', 'Project Management Institute'], { from: '2023-05' })] }),
+    sec('a6', 'skills', { items: [it('s1', ['AutoCAD', 'AutoCAD']), it('s2', ['Revit', 'Revit']), it('s3', ['إدارة المواقع', 'Site management']), it('s4', ['حصر الكميات', 'Quantity surveying']), it('s5', ['Primavera P6', 'Primavera P6']), it('s6', ['قراءة الرسومات', 'Reading drawings'])] }),
+    sec('a7', 'langs', { items: [it('l1', ['العربية', 'Arabic'], 0, { lv: 0 }), it('l2', ['الإنجليزية', 'English'], 0, { lv: 2 })] })]
+}, {
+  id: 'ex2', ex: 1, look: { tpl: 'colour', over: {} },
+  me: { photo: pic('#D5DCE3', '#F4F6F8', '#C98F68', '#2A2320', ['', '<path d="M33 41c-3-16 5-24 17-24s21 8 17 24c-2-7-4-10-7-12-7 2-14 2-20 0-3 2-5 5-7 12z" fill="H"/>']),
+    name: ['كريم سالم', 'Karim Salem'], job: ['طبيب أطفال', 'Paediatrician'], mail: 'karim@example.com', tel: '0111 555 0178', city: ['الإسكندرية', 'Alexandria'], more: [], chk: [0, 0] },
+  secs: [
+    sec('b1', 'about', { x: ['<p>طبيب أطفال يعمل في العيادات وطوارئ الأطفال، مع اهتمام بالتغذية والتطعيمات.</p>', '<p>Paediatrician working in clinics and children’s emergency, with an interest in nutrition and vaccination.</p>'] }),
+    sec('b2', 'work', { t: ['الخبرة الإكلينيكية', 'Clinical experience'], items: [
+      it('w1', ['طبيب مقيم، قسم الأطفال', 'Resident, Paediatrics'], ['مستشفى الأمل', 'Al Amal Hospital'], { c: ['الإسكندرية', 'Alexandria'], from: '2021-11', now: true, x: [ul('متابعة 25 طفلاً يومياً في العيادة الخارجية', 'تغطية نوبات الطوارئ والحضّانات', 'تدريب أطباء الامتياز على الفحص السريري'), ul('Sees 25 children a day in the outpatient clinic', 'Covers emergency and neonatal shifts', 'Trains house officers in clinical examination')] }),
+      it('w2', ['طبيب امتياز', 'House Officer'], ['المستشفى الجامعي', 'University Hospital'], { c: ['الإسكندرية', 'Alexandria'], from: '2020-03', to: '2021-02', x: [ul('التدريب في أقسام الباطنة والجراحة والنساء والأطفال'), ul('Trained in medicine, surgery, obstetrics and paediatrics')] })] }),
+    sec('b3', 'edu', { items: [it('e1', ['ماجستير طب الأطفال', 'MSc in Paediatrics'], ['جامعة الإسكندرية', 'Alexandria University'], { from: '2022-10', to: '2024-12' }), it('e2', ['بكالوريوس الطب والجراحة', 'MBBCh'], ['جامعة الإسكندرية', 'Alexandria University'], { from: '2013-09', to: '2019-12' })] }),
+    sec('b4', 'certs', { items: [it('c1', ['ترخيص مزاولة المهنة', 'Licence to practise medicine'], ['نقابة الأطباء', 'Medical Syndicate'], { from: '2021-03' }), it('c2', ['إنعاش الأطفال المتقدم (PALS)', 'Paediatric Advanced Life Support (PALS)'], 0, { from: '2023-06' })] }),
+    sec('b5', 'pubs', { items: [it('p1', ['التغذية ونقص الحديد عند الأطفال دون الخامسة', 'Nutrition and iron deficiency in children under five'], ['مجلة صحة الطفل', 'Child Health Journal'], { from: '2024-04' })] }),
+    sec('b6', 'skills', { items: [it('s1', ['الفحص السريري', 'Clinical examination']), it('s2', ['إنعاش الأطفال', 'Resuscitation']), it('s3', ['التواصل مع الأهل', 'Talking with parents']), it('s4', ['السجلات الإلكترونية', 'Electronic records'])] }),
+    sec('b7', 'langs', { items: [it('l1', ['العربية', 'Arabic'], 0, { lv: 0 }), it('l2', ['الإنجليزية', 'English'], 0, { lv: 1 })] })]
+}];
+const EMPTY = (id, tpl) => ({ id, look: { tpl, over: {} }, me: { photo: '', name: ['', ''], job: ['', ''], mail: '', tel: '', city: ['', ''], more: [], chk: [0, 0] }, secs: ['about', 'work', 'edu', 'skills', 'langs'].map((k) => sec(id + k, k)) });
+
+/* The CV page: the same drawing for the big preview and for the small pictures of the templates.
+   i is the language: 0 Arabic, 1 English. v is the look: the template and what the person changed. */
+
+const { useState, useRef, useEffect, useLayoutEffect, memo } = React;
+const h = (tag, p, ...kids) => {
+  if (typeof tag !== 'string' || !tag.includes('.')) return React.createElement(tag, p, ...kids);
+  const [el, ...c] = tag.split('.'), extra = p && p.className;
+  return React.createElement(el, { ...p, className: c.join(' ') + (extra ? ' ' + extra : '') }, ...kids);
+};
+const PW = 794, PH = 1123, MM = 96 / 25.4, PT = 96 / 72, GAP = 40;
+
+const plain = (s) => (s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').trim();
+const latin = (s) => /[A-Za-z]/.test(s || '') && !/[\u0600-\u06ff]/.test(s || '');
+const TAGS = { B: 'b', STRONG: 'b', I: 'i', EM: 'i', UL: 'ul', OL: 'ol', LI: 'li', P: 'p', DIV: 'p', BR: 'br' };
+function clean(html) {   /* only bold, italic, lists and lines stay */
+  const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const walk = (n) => [...n.childNodes].map((c) => {
+    if (c.nodeType === 3) return esc(c.nodeValue);
+    if (c.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(c.tagName)) return '';
+    const k = TAGS[c.tagName];
+    return k === 'br' ? '<br>' : k ? '<' + k + '>' + walk(c) + '</' + k + '>' : walk(c);
+  }).join('');
+  const out = walk(new DOMParser().parseFromString('<body>' + html, 'text/html').body);
+  return plain(out) ? out : '';
+}
+function build(html) {   /* the same parts for the small editor */
+  const all = document.createDocumentFragment(), walk = (n, to) => n.childNodes.forEach((c) => {
+    if (c.nodeType === 3) to.append(c.nodeValue);
+    else if (c.nodeType === 1 && !/^(SCRIPT|STYLE)$/.test(c.tagName)) { const k = TAGS[c.tagName], e = k ? document.createElement(k) : to; if (k) to.append(e); walk(c, e); }
+  });
+  walk(new DOMParser().parseFromString('<body>' + html, 'text/html').body, all);
+  return all;
+}
+const drawn = new Map();
+function rich(html) {    /* the same parts as elements, so that no markup is ever put into the page as it is */
+  if (!drawn.has(html)) {
+    const walk = (n) => [...n.childNodes].map((c, j) => {
+      if (c.nodeType === 3) return c.nodeValue;
+      const k = c.nodeType === 1 && TAGS[c.tagName];
+      return k === 'br' ? h('br', { key: j }) : k ? h(k, { key: j }, walk(c)) : c.nodeType === 1 && !/^(SCRIPT|STYLE)$/.test(c.tagName) ? h(React.Fragment, { key: j }, walk(c)) : null;
+    });
+    if (drawn.size > 400) drawn.clear();
+    drawn.set(html, walk(new DOMParser().parseFromString('<body>' + html, 'text/html').body));
+  }
+  return drawn.get(html);
+}
+
+const lookOf = (look) => { const v = { ...BASE, ...(TPLS.find((x) => x.k === look.tpl) || TPLS[0]).v, ...look.over }; return v.cols === 2 && v.hs === 'margin' ? { ...v, hs: 'plain' } : v; };   /* two columns leave no margin for titles */
+const nameOf = (x, i) => (x.a[i] || '').trim();
+const wordsOf = (x, K) => (K.f === 'list' ? [x.a] : [x.a, x.b, x.c, x.x]);
+const has = (x, K, i) => (K.f === 'list' ? !!nameOf(x, i) : wordsOf(x, K).some((w) => plain(w[i])));
+const secHas = (s, i) => (KINDS[s.k].f === 'text' ? !!plain(s.x[i]) : s.items.some((x) => !x.off && has(x, KINDS[s.k], i)));
+const secName = (s, i) => (s.t[i] || '').trim() || (s.k === 'own' ? '' : KINDS[s.k].t[i]);   /* a section of one's own without a name in this language has no title */
+/* is this language written at all? A word like AutoCAD that was copied from the Arabic list is not enough for an English CV */
+const anyWords = (cv, i) => !!(cv.me.name[i].trim() || cv.me.job[i].trim() || cv.secs.some((s) => (KINDS[s.k].f === 'list' ? s.items.some((x) => nameOf(x, i) && (!i || x.a[1] !== x.a[0])) : secHas(s, i))));
+
+function day(v, i, df) {
+  if (!v) return '';
+  const [y, m, d] = v.split('-');
+  if (!y) return '';
+  if (d) return i ? Number(d) + ' ' + MONTHS[1][m - 1] + ' ' + y : Number(d) + ' ' + MONTHS[0][m - 1] + ' ' + y;
+  return !m || df === 'y' ? y : df === 'num' ? m + '/' + y : MONTHS[i][m - 1] + ' ' + y;
+}
+function range(x, K, i, df) {
+  const a = day(x.from, i, df), b = K.d === 2 ? (x.now ? TX.nowP[i] : day(x.to, i, df)) : '';
+  return a && b && a !== b ? a + ' – ' + b : a || (x.now && !a ? '' : b);
+}
+const whole = (d) => d.split(' – ').flatMap((x, j, L) => [j ? ' ' : '', h('span', { key: j }, x + (j < L.length - 1 ? ' –' : ''))]);
+
+const ICON = { mail: 'M3 6h18v12H3z|M3.500 7l8.500 6 8.500-6', tel: 'M7 3h3l2 5-2.500 1.500a11 11 0 0 0 5 5L16 12l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 4 6a3 3 0 0 1 3-3z', city: 'M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z|M12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',
+  web: 'M9.500 14.500l5-5|M11 6.500l1.600-1.600a4 4 0 0 1 5.700 5.700L16.500 12.500|M13 17.500l-1.600 1.600a4 4 0 0 1-5.700-5.700L7.500 11.500', home: 'M3.500 11.500L12 4l8.500 7.500|M6 9.500V20h12V9.500|M10 20v-6h4v6', undo: 'M9 14L4 9l5-5|M4 9h10a6 6 0 0 1 0 12h-3', redo: 'M15 14l5-5-5-5|M20 9H10a6 6 0 0 0 0 12h3',
+  plus: 'M12 5v14|M5 12h14', x: 'M6 6l12 12|M18 6L6 18', dots: 'M12 5.500v.01|M12 12v.01|M12 18.500v.01', grip: 'M9 6v.01|M15 6v.01|M9 12v.01|M15 12v.01|M9 18v.01|M15 18v.01', back: 'M15 5l-7 7 7 7', text: 'M5 6h14|M5 12h14|M5 18h9', brush: 'M4 20c3 0 5-1.500 5-4a2.500 2.500 0 0 0-5 0c0 2-1 3-1 3|M9.500 13.500L19 4l1.500 1.500-9 9.500', page: 'M6 3h8l4 4v14H6z|M9 12h6|M9 16h6', down: 'M12 4v11|M7 10.500l5 5 5-5|M5 20h14', pen: 'M4 20l1-4L16 5l3 3L8 19z' };
+const ic = (n, s = 22, w = 2) => h('svg', { viewBox: '0 0 24 24', width: s, height: s, fill: 'none', stroke: 'currentColor', strokeWidth: /dots|grip/.test(n) ? 3 : w, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, className: 'ic ic-' + n }, ...ICON[n].split('|').map((d, j) => h('path', { key: j, d })));
+
+/* fonts load only when a page or the font list needs them */
+const loaded = {};
+function needFont(family) {
+  if (!family || loaded[family] || family === 'IBM Plex Sans Arabic') return;
+  loaded[family] = 1;
+  const l = document.createElement('link'); l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=' + family.replace(/ /g, '+') + ':wght@400;700&display=swap';
+  document.head.appendChild(l);
+}
+const pickFont = (i, k) => FONTS[i].find((f) => f[0] === k) || FONTS[i][0];
+const fontOf = (v, i) => pickFont(i, i ? v.fe : v.fa), headFont = (v, i) => pickFont(i, (i ? v.he : v.ha) || (i ? v.fe : v.fa));
+
+/* where the columns stand, in pixels from the left */
+function plan(v, i) {
+  const mx = v.mx * MM, my = v.my * MM, two = v.cols === 2, tint = two && v.sc !== 'none', wide = PW - 2 * mx, right = (v.at === 'start') === (i === 0);
+  if (!two) return { mx, my, main: { l: mx, w: wide }, full: true };
+  const box = Math.round(PW * .335), out = Math.min(mx, 60), sw = tint ? box - out - 22 : Math.round((wide - 34) * .31);
+  const s = tint ? out : mx, m = tint ? box + 30 : mx + sw + 34, mw = tint ? PW - box - 30 - mx : wide - sw - 34;
+  return { mx, my, box, right, tint, main: { l: right ? PW - m - mw : m, w: mw }, side: { l: right ? PW - s - sw : s, w: sw }, full: !tint || v.head === 'band' };
+}
+
+const bits = (parts, i) => parts.filter(Boolean).flatMap((x, j) => (j ? [i ? ', ' : '، ', x] : [x]));
+
+function Contacts({ me, i, v, col }) {
+  const L = [['mail', me.mail, 1], ['tel', me.tel, 1], ['city', me.city[i]]].filter((x) => (x[1] || '').trim());
+  me.more.forEach((m) => {
+    const K = MORE[m.k], val = K.w ? m.w[i] : K.date ? day(m.s, i) : m.s;
+    if ((val || '').trim()) L.push([K.ltr && !K.tag ? 'web' : '', val, K.ltr, K.tag ? K.t[i] : '']);
+  });
+  return L.length > 0 && h('div.ct', { className: col ? 'col' : '' }, L.map(([k, x, ltr, tag], j) => h('span', { key: j }, v.ic && k ? ic(k, 13, 2.2) : null, h('span', null, tag ? tag + ': ' : null, h('bdi', { dir: ltr ? 'ltr' : undefined }, x)))));
+}
+
+function List({ s, i, v, side }) {
+  const K = KINDS[s.k], L = s.items.filter((x) => !x.off && nameOf(x, i)), lv = (x) => (K.lv && s.lvs && x.lv >= 0 ? K.lv[x.lv][i] : '');
+  if (v.sk === 'line' && !side) return h('p.ln', null, bits(L.map((x) => h('bdi', { key: x.id }, nameOf(x, i) + (lv(x) ? ' (' + lv(x) + ')' : ''))), i));
+  if (v.sk === 'tags') return h('div.tg', null, L.map((x) => h('span', { key: x.id }, h('bdi', null, nameOf(x, i)), lv(x) && h('small', null, lv(x)))));
+  return h('ul.ls', { className: side ? 'one' : '' }, L.map((x) => h('li', { key: x.id }, h('bdi', null, nameOf(x, i)), lv(x) && h('small', null, lv(x)))));
+}
+
+function entry(x, K, i, v, side) {
+  const a = (x.a[i] || '').trim(), b = bits([x.b[i], x.c[i]].map((y) => (y || '').trim()), i), d = range(x, K, i, v.df), at = side ? 'below' : v.date;
+  const facts = [x.tel, x.mail, x.link].map((y) => (y || '').trim()).filter(Boolean);
+  return [h('div.eh', { key: 'h', className: plain(x.x[i]) ? 'tied' : '' },
+    at === 'start' && h('div.d.own', null, d ? whole(d) : '\u00a0'),
+    h('div.r', null, h('b', null, a || b), at === 'end' && d && h('span.d', null, d)),
+    a && b.length > 0 && h('div.b', null, ...b),
+    at === 'below' && d && h('div.d', null, d),
+    facts.length > 0 && h('div.fx', null, facts.map((y, j) => h('bdi', { key: j, dir: 'ltr' }, y)))),
+  plain(x.x[i]) ? h('div.x', { key: 'x' }, rich(x.x[i])) : null];
+}
+
+function Section({ s, i, v, side, on, ghost }) {
+  const K = KINDS[s.k], name = secName(s, i), H = name ? h('h2', { className: 'hs-' + (side && v.hs === 'margin' ? 'plain' : v.hs) }, h('span', null, name)) : null, at = 's:' + s.id, lit = (g) => (on === g ? 'on' : '');
+  if (!secHas(s, i)) return ghost ? h('section.gh', null, h('div.keep', null, H, h('i'), h('i'), h('i'))) : null;
+  if (K.f === 'text') { const X = h('div.x.hit', { 'data-go': at, className: lit(at) }, rich(s.x[i])); return plain(s.x[i]).length < 700 ? h('section', null, h('div.keep', null, H, X)) : h('section', null, h('div.keep.tied.solo', null, H), X); }
+  if (K.f === 'list') return h('section', null, h('div.keep', null, H, h('div.hit', { 'data-go': at, className: lit(at) }, h(List, { s, i, v, side }))));
+  const L = s.items.filter((x) => !x.off && has(x, K, i));
+  return h('section', null, L.map((x, j) => {
+    const go = 'i:' + s.id + ':' + x.id, [top, body] = entry(x, K, i, v, side), c = 'hit ' + lit(go);
+    return j ? h('div.en', { key: x.id, 'data-go': go, className: c }, top, body)
+      : h(React.Fragment, { key: x.id }, h('div.keep', { className: body ? 'tied' : '' }, H, h('div.en', { 'data-go': go, className: c }, top)), body && h('div.en.on2', { 'data-go': go, className: c }, body));
+  }));
+}
+
+function Head({ me, i, v, p, on, ghost, tidy }) {
+  const name = me.name[i].trim(), job = me.job[i].trim(), show = v.ph !== 'none' && me.photo && p.full;
+  const col = v.head === 'split', con = p.full && h(Contacts, { me, i, v, col });
+  return h('header.hd.hit', { className: 'hd-' + v.head + (on === 'me' ? ' on' : ''), 'data-go': 'me', style: v.head === 'band' ? { left: 0, top: 0, width: PW, padding: Math.max(26, p.my * .7) + 'px ' + p.mx + 'px' } : p.full ? { left: p.mx, top: p.my, width: PW - 2 * p.mx } : { left: p.main.l, top: p.my, width: p.main.w } },
+    show && h('img.ph', { src: me.photo, alt: '', className: v.ph }),
+    h('div.tx', null, name || !tidy ? h('h1', { className: name ? '' : 'no' }, name || TX.name[i]) : null, job ? h('p.job', null, job) : ghost && !tidy ? h('p.job.no', null, TX.job[i]) : null, !col && con),
+    col && con);
+}
+
+/* on: the part that is open in the form. pick: opens a part that is pressed. only: draws the first page, for small pictures. k: scale */
+function Pages({ me, secs, look, i, k, on, pick, only, label }) {
+  const root = useRef(), [m, setM] = useState({ hh: 0, n: 1 }), [, redraw] = useState(0);
+  const v = lookOf(look), p = plan(v, i), f = fontOf(v, i), hf = headFont(v, i), rtl = i === 0, ghost = !anyWords({ me, secs }, i);
+  useEffect(() => { needFont(f[1]); needFont(hf[1]); }, [f[1], hf[1]]);
+  useEffect(() => { const F = document.fonts, g = () => redraw((x) => x + 1); if (!F || !F.addEventListener) return; F.addEventListener('loadingdone', g); return () => F.removeEventListener('loadingdone', g); }, []);
+  useLayoutEffect(() => {
+    const r = root.current; if (!r) return;
+    const hd = r.querySelector('.hd'), hh = hd ? hd.offsetHeight : 0; let n = 1;
+    if (!only) r.querySelectorAll('[data-p="0"] .flow').forEach((x) => { n = Math.max(n, Math.round((x.scrollWidth + GAP) / (Number(x.dataset.w) + GAP))); });
+    if (hh !== m.hh || n !== m.n) setM({ hh, n });
+  });
+  const live = secs.filter((s) => !s.off), sideS = p.side ? live.filter((s) => s.side) : [], mainS = p.side ? live.filter((s) => !s.side) : live;
+  const px = (x) => x * PT * f[3], hx = (x) => x * PT * hf[3] + 'px', fam = (x) => "'" + x[1] + "','IBM Plex Sans Arabic',sans-serif", band = v.head === 'band', top = band ? m.hh + v.sg * PT * 1.1 - p.my : m.hh + v.sg * PT, high = PH - 2 * p.my;
+  const css = { '--c': v.c, '--fs': px(v.ts) + 'px', '--hz': hx(v.ts + v.hz), '--nz': hx(v.ts + v.nz), '--hf': fam(hf), '--jz': px(v.ts + Math.min(4, v.nz / 4)) + 'px', '--lh': (v.lh / Math.sqrt(f[3])).toFixed(3), '--sg': v.sg * PT + 'px', fontFamily: fam(f) };
+  const flow = (at, name, space, kids, pg) => h('div.win', { key: name, className: name, style: { left: at.l - 12, top: p.my - 6, width: at.w + 24, height: high + 12 } },
+    h('div.flow', { 'data-w': at.w, style: { width: at.w, height: high, columnWidth: at.w + 'px', transform: pg ? 'translateX(' + (rtl ? 1 : -1) * pg * (at.w + GAP) + 'px)' : undefined } }, space > 0 && h('div', { style: { height: space } }), kids));
+  const list = (L, side) => L.map((s) => h(Section, { key: s.id, s, i, v, side, on, ghost }));
+  const sideTop = p.full ? top : 0, photo = !p.full && v.ph !== 'none' && me.photo, tidy = !!only;
+  const sideKids = p.side && [photo && h('img.ph', { key: 'ph', src: me.photo, alt: '', className: v.ph }),
+    !p.full && h('section', { key: 'ct' }, h('div.keep', null, h('h2', { className: 'hs-' + (v.hs === 'margin' ? 'plain' : v.hs) }, h('span', null, TX.contact[i])), h('div.hit', { 'data-go': 'me' }, h(Contacts, { me, i, v, col: true })))), list(sideS, true)];
+  const press = pick && ((e) => { const g = e.target.closest('[data-go]'); if (g) pick(g.dataset.go); });
+  return h('div.pages', { ref: root, onClick: press, className: pick ? 'live' : '' }, Array.from({ length: only ? 1 : m.n }, (_, pg) => h('div.pg', { key: pg, 'data-p': pg, style: { width: PW * k, height: PH * k } },
+    h('div.sheet', { dir: rtl ? 'rtl' : 'ltr', lang: rtl ? 'ar' : 'en', className: 'hm-' + (v.hs === 'margin' ? 1 : 0) + ' dt-' + v.date, style: { ...css, transform: 'scale(' + k + ')' } },
+      p.tint && h('div.back', { className: v.sc, style: { width: p.box, [p.right ? 'right' : 'left']: 0, top: band && !pg ? m.hh : 0 } }),
+      !pg && h(Head, { me, i, v, p, on, ghost, tidy }),
+      flow(p.main, 'main', top, list(mainS), pg),
+      p.side && flow(p.side, 'side ' + (p.tint ? v.sc : ''), sideTop, sideKids, pg)),
+    label && m.n > 1 && h('p.no2', null, TX.pageOf[i] + ' ' + (pg + 1) + ' ' + TX.of[i] + ' ' + m.n))));
+}
+
+const Mini = memo(({ me, secs, tpl, over, i, w }) => h('div.mini', { style: { width: w, height: w * PH / PW }, 'aria-hidden': true }, h(Pages, { me, secs, look: { tpl, over: over || NONE }, i, k: w / PW, only: true })));
+const NONE = {};
+
+/* The screens: the list of CVs, choosing a template, and the editor (Content, Design, Preview). */
+
+let count = 0, listTop = 0;   /* listTop: how far the list of sections was scrolled, so that it comes back to the same place */
+const uid = () => 'n' + Date.now().toString(36) + (count++).toString(36);
+const FIRST = () => ({ l: 'ar', v: 'home', tab: 'content', open: null, sheet: null, lit: null, grp: 'tpl', fw: 't', opts: null, ren: null, zoom: false, cvs: EXAMPLES(), cur: null, was: null, past: [], next: [], tag: '', rev: 0, toast: null, bin: [], stack: [] });
+const NUM = (n, i, one, two, few, many, en) => (i ? n + ' ' + en + (n === 1 ? '' : 's') : n === 1 ? one : n === 2 ? two : n < 11 ? n + ' ' + few : n + ' ' + many);
+const parts = (n, i) => NUM(n, i, 'جزء واحد', 'جزءان', 'أجزاء', 'جزءاً', 'part');
+
+function useWide(px = 900) {
+  const q = '(min-width: ' + px + 'px)', [w, setW] = useState(() => matchMedia(q).matches);
+  useEffect(() => { const m = matchMedia(q), f = () => setW(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
+  return w;
+}
+
+/* ---------- small pieces ---------- */
+function Field({ id, label, v, on, ltr, type, mode, auto, cls, focus }) {
+  const r = useRef();
+  useEffect(() => { if (focus && r.current) r.current.focus(); }, [focus]);
+  return h('label.f', { htmlFor: id, className: cls }, h('span', null, label), h('input', { ref: r, id, value: v || '', type: type || 'text', inputMode: mode, autoComplete: auto || 'off', dir: ltr ? 'ltr' : undefined, onChange: (e) => on(e.target.value) }));
+}
+
+function When({ id, label, v, on, i, off }) {
+  const [y = '', m = ''] = (v || '').split('-'), top = new Date().getFullYear() + 6, set = (yy, mm) => on(yy ? yy + (mm ? '-' + mm : '') : mm ? '-' + mm : '');
+  return h('fieldset.f.when', { disabled: off }, h('legend', null, label),
+    h('select', { id: id + 'm', 'aria-label': label + ' ' + TX.month[i], value: m, onChange: (e) => set(y, e.target.value) }, h('option', { value: '' }, TX.month[i]), MONTHS[i].map((x, j) => h('option', { key: j, value: String(j + 1).padStart(2, '0') }, x))),
+    h('select', { id: id + 'y', 'aria-label': label + ' ' + TX.year[i], value: y, onChange: (e) => set(e.target.value, m) }, h('option', { value: '' }, TX.year[i]), Array.from({ length: top - 1949 }, (_, j) => h('option', { key: j, value: String(top - j) }, top - j))));
+}
+
+/* a small editor for details: bold and bullets. Its text comes in once; a new key brings a new text */
+function Rich({ id, label, v, on, bullets, i, quiet }) {
+  const el = useRef(), [st, setSt] = useState({});
+  useLayoutEffect(() => { el.current.replaceChildren(build(v || '')); }, []);
+  const ask = (c) => { try { return document.queryCommandState(c); } catch (e) { return false; } };
+  const mark = () => setSt({ bold: ask('bold'), italic: ask('italic'), insertUnorderedList: ask('insertUnorderedList') });
+  const send = () => { on(clean(el.current.innerHTML)); mark(); };
+  const B = (c, name) => h('button', { type: 'button', key: c, 'aria-pressed': !!st[c], className: c, onMouseDown: (e) => e.preventDefault(), onClick: () => { el.current.focus(); document.execCommand(c); send(); } }, name);
+  return h('div.f', { className: quiet ? 'quiet' : '' }, h('span', { id: id + 'l', onClick: () => el.current.focus() }, label),
+    h('div.rt', null, h('div.tb', null, B('bold', TX.bold[i]), i === 1 && B('italic', TX.ital[i]), B('insertUnorderedList', TX.bul[i])),
+      h('div.ed', { id, ref: el, contentEditable: true, suppressContentEditableWarning: true, role: 'textbox', 'aria-multiline': true, 'aria-labelledby': id + 'l', onInput: send, onKeyUp: mark, onMouseUp: mark,
+        onFocus: () => { if (bullets && !plain(el.current.innerHTML) && !el.current.querySelector('li')) document.execCommand('insertUnorderedList'); mark(); },
+        onBlur: () => { if (!plain(el.current.innerHTML)) el.current.replaceChildren(); setSt({}); },
+        onPaste: (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); } })));
+}
+
+/* the handle that moves a card: drag it, or use the up and down keys */
+function Grip({ name, n, move, i }) {
+  const at = useRef(n); at.current = n;
+  const down = (e) => {
+    e.preventDefault();
+    const box = e.currentTarget.closest('[data-list]'), card = e.currentTarget.closest('[data-n]'); card.classList.add('held');
+    const go = (ev) => {
+      const L = [...box.children].filter((c) => c.dataset.n !== undefined), a = L[at.current - 1], b = L[at.current + 1], mid = (x) => { const r = x.getBoundingClientRect(); return r.top + r.height / 2; };
+      const to = a && ev.clientY < mid(a) ? at.current - 1 : b && ev.clientY > mid(b) ? at.current + 1 : at.current;
+      if (to !== at.current) { move(at.current, to); at.current = to; }
+    };
+    const end = () => { card.classList.remove('held'); removeEventListener('pointermove', go); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); };
+    addEventListener('pointermove', go); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  };
+  return h('button.grip', { type: 'button', 'aria-label': TX.drag[i] + ': ' + name, onPointerDown: down, onKeyDown: (e) => { const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (d) { e.preventDefault(); move(n, n + d); } } }, ic('grip'));
+}
+
+function Dialog({ title, close, children, i }) {
+  const r = useRef();
+  useEffect(() => { const d = r.current; if (!d.open) d.showModal(); return () => { if (d.open) d.close(); }; }, []);
+  return h('dialog', { ref: r, 'aria-labelledby': 'dlg', onCancel: (e) => { e.preventDefault(); close(); }, onClick: (e) => { if (e.target === r.current) close(); } },
+    h('div.dg', null, h('div.dh', null, h('h2', { id: 'dlg', tabIndex: -1 }, title), h('button.sq', { type: 'button', 'aria-label': TX.close[i], onClick: close }, ic('x'))), children));
+}
+
+/* the page beside the form, or alone in Preview */
+function View({ cv, i, on, pick, zoom, setZoom, cls }) {
+  const box = useRef(), [w, setW] = useState(0);
+  useLayoutEffect(() => { const f = () => setW(box.current.clientWidth), ro = new ResizeObserver(f); f(); ro.observe(box.current); return () => ro.disconnect(); }, []);
+  const pad = w > 600 ? 28 : 14, fit = Math.min((w - 2 * pad) / PW, 1.12), k = zoom ? Math.max(1, fit * 1.6) : fit;
+  useEffect(() => {
+    const x = box.current.querySelector('.sheet .on'); if (!x) return;
+    const a = x.getBoundingClientRect(), b = box.current.getBoundingClientRect();
+    if (a.top < b.top + 8 || a.bottom > b.bottom - 8) box.current.scrollTo({ top: box.current.scrollTop + a.top - b.top - b.height / 3, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [on, w]);
+  return h('div.pvw', { className: cls }, h('div.pv', { ref: box, tabIndex: 0, role: 'region', 'aria-label': TX.view[i] }, w > 0 && h('div.in', { style: { padding: pad } }, h(Pages, { me: cv.me, secs: cv.secs, look: cv.look, i, k, on, pick, label: true }))),
+    setZoom && h('button.zoom', { type: 'button', onClick: () => setZoom(!zoom) }, zoom ? TX.small[i] : TX.big[i]));
+}
+
+const Seg = ({ name, v, L, on, i }) => h('div.seg', { role: 'group', 'aria-label': name }, L.map(([x, t]) => h('button', { key: x, type: 'button', 'aria-pressed': v === x, onClick: () => on(x) }, t[i])));
+const Step = ({ name, v, show, lo, hi, d, on, i }) => {
+  const r = (x) => Math.round(x * 10) / 10;
+  return h('div.step', { role: 'group', 'aria-label': name }, h('span', null, name), h('button', { type: 'button', disabled: v <= lo, 'aria-label': name + ': ' + TX.less[i], onClick: () => on(r(Math.max(lo, v - d))) }, '−'), h('output', null, show), h('button', { type: 'button', disabled: v >= hi, 'aria-label': name + ': ' + TX.plus[i], onClick: () => on(r(Math.min(hi, v + d))) }, '+'));
+};
+
+/* ---------- the app ---------- */
+function App({ start }) {
+  const [s, set] = useState(() => ({ ...FIRST(), ...start })), wide = useWide();
+  const i = s.l === 'ar' ? 0 : 1, t = (k) => TX[k][i], up = (p) => set((o) => ({ ...o, ...p })), cv = s.cvs.find((c) => c.id === s.cur), v = cv && lookOf(cv.look), last = useRef(s); last.current = s;
+
+  useLayoutEffect(() => { document.documentElement.lang = s.l; document.documentElement.dir = i ? 'ltr' : 'rtl'; }, [i]);
+  useEffect(() => { const H = window.claude && window.claude.hot; if (H && H.snapshot) H.snapshot(() => ({ ...last.current, past: [], next: [], toast: null })); }, []);
+  useEffect(() => { if (!s.toast) return; const x = setTimeout(() => up({ toast: null }), 6000); return () => clearTimeout(x); }, [s.toast]);
+
+  /* moving between screens. The Back button of the phone does the same as ours */
+  const place = () => { const x = document.querySelector('.panel.content'); if (x) listTop = x.scrollTop; };
+  const go = (p) => { place(); try { history.pushState({ d: s.stack.length + 1 }, ''); } catch (e) { /* no history here */ } set((o) => ({ ...o, opts: null, ren: null, lit: null, ...(p.v && p.v !== o.v ? { toast: null, bin: [] } : {}), ...p, stack: [...o.stack, { v: o.v, tab: o.tab, open: o.open, sheet: o.sheet }] })); };
+  const pop = () => set((o) => (o.stack.length ? { ...o, ...o.stack[o.stack.length - 1], stack: o.stack.slice(0, -1), opts: null, ren: null, lit: null, was: o.open || o.was, toast: o.stack[o.stack.length - 1].v === o.v ? o.toast : null, cvs: tidyUp(o) } : o));
+  const back = () => { if (history.state && history.state.d === s.stack.length) history.back(); else pop(); };
+  useEffect(() => { addEventListener('popstate', pop); return () => removeEventListener('popstate', pop); }, []);
+
+  /* every change of a CV goes through here, so that Undo can bring it back. The same tag again (typing in one field) counts as one change */
+  const keep = (o, tag) => (tag && tag === o.tag ? { past: o.past, tag } : { past: [...o.past.slice(-80), o.cvs], tag: tag || '' });
+  const change = (fn, tag, more) => set((o) => ({ ...o, ...keep(o, tag), next: [], cvs: o.cvs.map((c) => (c.id === o.cur ? fn(c) : c)), ...more }));
+  const undo = () => set((o) => (o.past.length ? { ...o, cvs: o.past[o.past.length - 1], past: o.past.slice(0, -1), next: [...o.next, o.cvs], tag: '', rev: o.rev + 1, toast: null } : o));
+  const redo = () => set((o) => (o.next.length ? { ...o, cvs: o.next[o.next.length - 1], next: o.next.slice(0, -1), past: [...o.past, o.cvs], tag: '', rev: o.rev + 1 } : o));
+
+  const inSec = (id, fn) => (c) => ({ ...c, secs: c.secs.map((x) => (x.id === id ? fn(x) : x)) });
+  const inItem = (sid, id, fn) => inSec(sid, (x) => ({ ...x, items: x.items.map((y) => (y.id === id ? fn(y) : y)) }));
+  const swap = (L, a, b) => { if (b < 0 || b >= L.length) return L; const x = [...L], [y] = x.splice(a, 1); x.splice(b, 0, y); return x; };
+  const look = (p, tag) => change((c) => ({ ...c, look: { ...c.look, over: { ...c.look.over, ...p } } }), tag);
+  /* a new template keeps the font, the sizes and the colour that the person chose */
+  const template = (k) => change((c) => ({ ...c, look: { tpl: k, over: Object.fromEntries(Object.entries(c.look.over).filter(([x]) => /^(fa|fe|ha|he|ts|hz|nz|lh|sg|mx|my|c|df|ph)$/.test(x))) } }));
+
+  const newCv = (tpl) => { listTop = 0; const c = EMPTY(uid(), tpl); set((o) => ({ ...o, cvs: [c, ...o.cvs], cur: c.id, v: 'edit', tab: 'content', open: null, was: null, past: [], next: [], tag: '' })); };
+  const openCv = (id) => { listTop = 0; go({ v: 'edit', cur: id, tab: s.cvs.find((c) => c.id === id).ex ? 'design' : 'content', open: null, past: [], next: [], tag: '', was: null, zoom: false }); };
+  const openPart = (g) => { if (!g || g === s.open) return; const p = { open: g, tab: 'content' }; if (s.open) set((o) => ({ ...o, ...p, cvs: tidyUp(o), opts: null })); else go(p); };
+  const addItem = (sid) => { const x = it(uid(), ['', '']); change(inSec(sid, (y) => ({ ...y, items: [...y.items, x] }))); return 'i:' + sid + ':' + x.id; };
+  const addSec = (k) => { const one = !KINDS[k].f, y = it(uid(), ['', '']), x = sec(uid(), k, one ? { items: [y] } : {}); change((c) => ({ ...c, secs: [...c.secs, x] }), '', { sheet: null, tab: 'content', open: one ? 'i:' + x.id + ':' + y.id : 's:' + x.id }); };
+  const drop = (fn) => change(fn, '', { toast: 'gone' });   /* a form without its part closes by itself */
+
+  if (s.v === 'home') return h(Home, { s, i, t, up, go, openCv, set, wide });
+  if (s.v === 'pick') return h(Pick, { s, i, t, up, back, newCv, wide });
+  if (!cv) return null;
+  const A = { s, cv, v, i, t, up, go, back, change, inSec, inItem, swap, look, template, openPart, addItem, addSec, drop, undo, redo, wide };
+  const tab = wide && s.tab === 'view' ? 'content' : s.tab, form = tab === 'content' && s.open;
+  const panel = form ? h(Form, { ...A, key: s.open + s.l + s.rev }) : tab === 'content' ? h(Content, A) : h(Design, A);
+  const T = [['content', 'text'], ['design', 'brush'], ['view', 'page']].slice(0, wide ? 2 : 3);
+  const tabs = h('nav.tabs', { 'aria-label': t('content') }, T.map(([k, icon]) => h('button', { key: k, type: 'button', 'aria-current': tab === k ? 'page' : undefined, onClick: () => { place(); up({ tab: k, open: null, was: null, lit: null, opts: null, ren: null, cvs: tidyUp(s), stack: s.open ? s.stack.slice(0, -1) : s.stack }); } }, ic(icon), h('span', null, t(k)))));
+  return h('div.app', { className: (wide ? 'wide' : 'narrow') + ' t-' + tab },
+    h('p.note', null, t('note')),
+    h('header.top', null, h('button.sq', { type: 'button', 'aria-label': t('home'), onClick: () => up({ v: 'home', open: null, sheet: null, toast: null, stack: [], cvs: tidyUp(s) }) }, ic('home')), wide && h('button.brand', { type: 'button', onClick: () => up({ v: 'home', open: null, sheet: null, toast: null, stack: [], cvs: tidyUp(s) }) }, t('app')), wide && tabs, h('span.gap'),
+      h('button.sq', { type: 'button', 'aria-label': t('undo'), disabled: !s.past.length, onClick: undo }, ic(i ? 'undo' : 'redo')), wide && h('button.sq', { type: 'button', 'aria-label': t('redo'), disabled: !s.next.length, onClick: redo }, ic(i ? 'redo' : 'undo')),
+      h(Lang, { s, up, i }), h('button.go', { type: 'button', onClick: () => go({ sheet: 'dl' }) }, wide && ic('down'), t('dl'))),
+    h('main.body', null,
+      !wide && tab === 'design' && h(View, { cv, i, on: null, cls: 'half' }),
+      !wide && tab === 'view' ? h(View, { cv, i, on: s.lit, pick: openPart, zoom: s.zoom, setZoom: (z) => up({ zoom: z }) }) : h('div.panel', { key: tab + (s.open || ''), className: form ? 'form' : tab }, panel),
+      wide && h(View, { cv, i, on: s.open, pick: openPart })),
+    !wide && (form ? h('div.bar', null, h('button.go', { type: 'button', onClick: back }, t('done')), h('button.alt', { type: 'button', onClick: () => go({ tab: 'view', open: null, lit: s.open }) }, t('view'))) : tabs),
+    s.sheet === 'add' && h(Dialog, { title: t('addSec'), close: back, i }, h('div.kinds', null, Object.keys(KINDS).filter((k) => k === 'own' || !cv.secs.some((x) => x.k === k)).map((k) => h('button', { key: k, type: 'button', onClick: () => addSec(k) }, ic('plus', 18), KINDS[k].t[i])))),
+    s.sheet === 'dl' && h(Down, A),
+    s.toast && h('div.toast', { role: 'status' }, h('span', null, t(s.toast)), s.past.length > 0 && s.toast === 'gone' && h('button', { type: 'button', onClick: undo }, t('undo'))));
+}
+
+/* a new part that was left empty goes away by itself */
+function tidyUp(o) {
+  if (!o.open || o.open[0] !== 'i' && o.open[0] !== 's') return o.cvs;
+  const [, sid] = o.open.split(':');
+  const some = (x, K) => wordsOf(x, K).some((w) => plain(w[0]) || plain(w[1])) || x.from || x.to || x.link || x.tel || x.mail;
+  return o.cvs.map((c) => (c.id !== o.cur ? c : { ...c, secs: c.secs.map((x) => (x.id === sid && x.items.some((y) => !some(y, KINDS[x.k])) ? { ...x, items: x.items.filter((y) => some(y, KINDS[x.k])) } : x)) }));
+}
+
+const Lang = ({ s, up, i }) => h('button.lang', { type: 'button', lang: i ? 'ar' : 'en', onClick: () => up({ l: i ? 'ar' : 'en', ren: null }) }, TX.lang[i]);
+
+/* ---------- the list of CVs ---------- */
+/* deleted CVs wait in the bin as long as this list is open. Undo brings the last one back to its place */
+function Home({ s, i, t, up, go, openCv, set, wide }) {
+  const large = useWide(1160), w = large ? 250 : wide ? 200 : 156, mine = s.cvs.filter((c) => !c.ex), ex = s.cvs.filter((c) => c.ex), rows = wide ? { maxWidth: 2 * w + 24 } : undefined, undo = () => set((o) => { const z = o.bin[o.bin.length - 1], L = [...o.cvs]; if (!z) return o; L.splice(z.n, 0, z.c); return { ...o, cvs: L, bin: o.bin.slice(0, -1) }; });
+  const card = (c) => h('li', { key: c.id, style: { width: w } }, h('button.sheetb', { type: 'button', onClick: () => openCv(c.id) }, h(Mini, { me: c.me, secs: c.secs, tpl: c.look.tpl, over: c.look.over, i, w }), h('b', null, c.me.name[i].trim() || t('noname')), h('span', null, c.me.job[i].trim())),
+    !c.ex && h('div.two', null, h('button', { type: 'button', onClick: () => set((o) => ({ ...o, cvs: o.cvs.flatMap((x) => (x.id === c.id ? [x, { ...x, id: uid() }] : [x])) })) }, t('copy')),
+      h('button', { type: 'button', onClick: () => set((o) => ({ ...o, cvs: o.cvs.filter((x) => x.id !== c.id), bin: [...o.bin, { c, n: o.cvs.findIndex((x) => x.id === c.id) }], toast: null })) }, t('del'))));
+  return h('div.app.home', { className: wide ? 'wide' : 'narrow' }, h('p.note', null, t('note')),
+    h('header.top', null, h('span.brand', null, t('app')), h('span.gap'), h(Lang, { s, up, i })),
+    h('main.scroll', null, h('div.hero', { className: s.bin.length ? 'under' : '' }, h('div.say', null, h('h1', null, t('h1')), h('button.go.big', { type: 'button', onClick: () => go({ v: 'pick' }) }, t('fresh')), h('button.alt.big', { type: 'button', onClick: () => up({ toast: 'fileNote' }) }, t('file')), h('p', null, t('free'))),
+      h('div.shelf', null, mine.length > 0 && h('section', null, h('h2', null, t('mine')), h('ul', { style: rows }, mine.map(card))), ex.length > 0 && h('section', null, h('h2', null, t('ex')), h('ul', { style: rows }, ex.map(card)))))),
+    (s.toast || s.bin.length > 0) && h('div.toast', { role: 'status' }, h('span', null, t(s.toast || 'gone')), !s.toast && h('button', { type: 'button', onClick: undo }, t('undo'))));
+}
+
+/* ---------- choosing a template ---------- */
+const SHOW = EXAMPLES();
+function Pick({ s, i, t, up, back, newCv, wide }) {
+  const box = useRef(), [w, setW] = useState(0);
+  useLayoutEffect(() => { const f = () => { const x = box.current.clientWidth, n = x > 1000 ? 5 : x > 720 ? 4 : x > 520 ? 3 : 2; setW(Math.floor((x - (n - 1) * 20) / n)); }, ro = new ResizeObserver(f); f(); ro.observe(box.current); return () => ro.disconnect(); }, []);
+  return h('div.app.home', { className: wide ? 'wide' : 'narrow' }, h('p.note', null, t('note')),
+    h('header.top', null, h('button.sq', { type: 'button', 'aria-label': t('back'), onClick: back }, ic('back')), h('span.brand', null, t('app')), h('span.gap'), h(Lang, { s, up, i })),
+    h('main.scroll', null, h('div.pick', null, h('h1', null, t('pick')), h('p', null, t('pick2')), h('div.grid', { ref: box }, w > 0 && TPLS.map((x, j) => h('button.sheetb', { key: x.k, type: 'button', onClick: () => newCv(x.k) }, h(Mini, { me: SHOW[(j + 1) % 2].me, secs: SHOW[(j + 1) % 2].secs, tpl: x.k, i, w }), h('b', null, x.t[i])))))));
+}
+
+/* ---------- marks: the other language changed ---------- */
+/* now: a part after a change of its words in language i. first: the same part when its form opened. The other language gets a mark when words that were there then are different now.
+   So the first words of a language, bold and bullets make no mark, and the answer to a mark makes no new one. A list is one part, and a word that both languages share does not count */
+const pair = (w, i, val) => (i ? [w[0], val] : [val, w[1]]);
+const said = (o, i) => [...['name', 'job', 'city', 'a', 'b', 'c', 'x'].filter((k) => o[k]).map((k) => [k, plain(o[k][i].replace(/<\/?[bi]>/g, '')).replace(/\s+/g, ' ')]), ...(o.more || []).map((y) => [y.id, y.w[i].trim()]), ...(o.items || []).map((y) => [y.id, nameOf(y, i)])];
+const marked = (now, first, i) => {
+  const at = new Map(said(now, i)), twin = (now.items || []).filter((y) => y.a[0] === y.a[1]).map((y) => y.id), chk = [...first.chk]; chk[i] = 0;
+  const other = said(now, 1 - i).some(([k, w]) => w && !twin.includes(k)), moved = said(first, i).some(([k, w]) => w && at.has(k) && at.get(k) !== w && !twin.includes(k));
+  if (!first.chk[i] && other && moved) chk[1 - i] = 1;
+  return { ...now, chk };
+};
+const useFirst = (part, i) => { const r = useRef({}); if (r.current.i !== i || r.current.part.id !== part.id) r.current = { i, part }; return r.current.part; };
+
+/* ---------- Content: the sections ---------- */
+function gaps(cv, i) {
+  const o = 1 - i, G = [], m = cv.me;
+  if ((m.name[o].trim() && !m.name[i].trim()) || (m.job[o].trim() && !m.job[i].trim()) || (m.city[o].trim() && !m.city[i].trim()) || m.more.some((x) => MORE[x.k].w && x.w[o].trim() && !x.w[i].trim())) G.push('me');
+  cv.secs.filter((x) => !x.off).forEach((x) => {
+    const K = KINDS[x.k];
+    if (K.f === 'text') { if (plain(x.x[o]) && !plain(x.x[i])) G.push('s:' + x.id); }
+    else if (K.f === 'list') { if (x.items.some((y) => !y.off && nameOf(y, o) && !nameOf(y, i))) G.push('s:' + x.id); }
+    else x.items.forEach((y) => { if (!y.off && has(y, K, o) && !has(y, K, i)) G.push('i:' + x.id + ':' + y.id); });
+  });
+  return G;
+}
+
+function Content({ s, cv, v, i, t, up, go, change, inSec, swap, openPart, addItem, drop, wide }) {
+  const m = cv.me, G = gaps(cv, i), flag = (g, chk) => (G.includes(g) ? h('em', null, t('none')) : chk && chk[i] ? h('em', null, t('chk')) : null);
+  const line = [m.mail, m.tel, m.city[i]].filter((x) => (x || '').trim());
+  const move = (a, b) => change((c) => ({ ...c, secs: swap(c.secs, a, b) }), 'mv'), list = useRef();
+  useLayoutEffect(() => {
+    list.current.closest('.panel').scrollTop = listTop; if (!s.was) return;
+    const r = list.current.querySelector('[data-row="' + s.was + '"]') || list.current.querySelector('[data-row^="s:' + s.was.split(':')[1] + '"]');
+    if (r) { r.scrollIntoView({ block: 'nearest' }); r.focus({ preventScroll: true }); }
+  }, []);
+  return h('div.list', { ref: list },
+    G.length > 0 && h('div.left', null, h('span', null, i ? parts(G.length, i) + ' not in English yet' : 'الناقص بالعربية: ' + parts(G.length, i)), h('button', { type: 'button', onClick: () => openPart(G[0]) }, t('next'))),
+    h('button.card.mecard', { type: 'button', 'data-row': 'me', onClick: () => openPart('me') }, m.photo && h('img', { src: m.photo, alt: '' }), h('span.w', null, h('b', null, m.name[i].trim() || t('me')), m.job[i].trim() && h('span', null, m.job[i]), line.length > 0 && h('small', null, line.map((x, j) => h('bdi', { key: j }, x))), flag('me', m.chk)), ic('pen')),
+    h('div.cards', { 'data-list': 1 }, cv.secs.map((x, n) => {
+      const K = KINDS[x.k], name = secName(x, i) || t('secName'), on = s.opts === x.id, at = 's:' + x.id;
+      return h('section.card', { key: x.id, 'data-n': n, className: x.off ? 'off' : '' },
+        h('div.ch', null, h(Grip, { name, n, move, i }), s.ren === x.id ? h('input', { id: 'ren', autoFocus: true, 'aria-label': t('secName'), placeholder: x.k === 'own' ? t('secName') : '', value: x.t[i], onChange: (e) => { const val = e.target.value; change(inSec(x.id, (y) => { const a = [...y.t]; a[i] = val; return { ...y, t: a }; }), 'ren' + x.id + i); }, onKeyDown: (e) => { if (e.key === 'Enter') up({ ren: null }); }, onBlur: () => up({ ren: null }) }) : h('h2', null, name, x.off && h('small', null, t('hidden'))),
+          h('button.sq', { type: 'button', 'aria-label': t('opt') + ': ' + name, 'aria-expanded': on, onClick: () => up({ opts: on ? null : x.id, ren: null }) }, ic('dots'))),
+        on && h('div.menu', null, [['up', () => move(n, n - 1), n === 0], ['down', () => move(n, n + 1), n === cv.secs.length - 1], ['ren', () => up({ ren: x.id, opts: null })],
+          v.cols === 2 && [x.side ? 'toMain' : 'toSide', () => change(inSec(x.id, (y) => ({ ...y, side: !y.side })))], [x.off ? 'show' : 'hide', () => change(inSec(x.id, (y) => ({ ...y, off: !y.off })))], ['del', () => drop((c) => ({ ...c, secs: c.secs.filter((y) => y.id !== x.id) }))]].filter(Boolean).map(([k, f, no]) => h('button', { key: k, type: 'button', disabled: no, className: k, onClick: f }, t(k)))),
+        K.f === 'text' ? h('button.row', { type: 'button', 'data-row': at, onClick: () => openPart(at) }, plain(x.x[i]) ? h('span.w', null, h('span.cut', null, plain(x.x[i])), flag(at, x.chk)) : h('span.w', null, h('span.addt', null, ic('plus', 18), t('write')), flag(at)))
+          : K.f === 'list' ? h('button.row', { type: 'button', 'data-row': at, onClick: () => openPart(at) }, h('span.w', null, x.items.length > 0 && h('span.chips', null, x.items.filter((y) => nameOf(y, i)).map((y) => h('bdi', { key: y.id }, nameOf(y, i)))), flag(at, x.chk), !x.items.some((y) => nameOf(y, i)) && h('span.addt', null, ic('plus', 18), K.add[i])))
+            : h(React.Fragment, null, x.items.map((y) => {
+              const g = 'i:' + x.id + ':' + y.id, d = range(y, K, i, 'my');
+              return h('button.row', { key: y.id, type: 'button', 'data-row': g, className: y.off ? 'off' : '', onClick: () => openPart(g) }, h('span.w', null, (y.a[i] || y.b[i]).trim() && h('b', null, y.a[i].trim() || y.b[i]), y.a[i].trim() && y.b[i].trim() && h('span', null, y.b[i]), d && h('small', null, d), y.off && h('small', null, t('hidden')), flag(g, y.chk)));
+            }), h('button.row.add', { type: 'button', 'data-row': at, onClick: () => { const g = addItem(x.id); openPart(g); } }, h('span.addt', null, ic('plus', 18), K.add[i]))));
+    })),
+    h('button.go.wideb', { type: 'button', onClick: () => go({ sheet: 'add' }) }, ic('plus', 20), t('addSec')));
+}
+
+/* ---------- a form ---------- */
+function Form(A) {
+  const { s, cv, i, t, back, wide } = A, [kind, sid, iid] = s.open.split(':'), x = cv.secs.find((y) => y.id === sid), y = x && x.items.find((z) => z.id === iid);
+  const head = useRef(), lost = kind !== 'me' && (!x || (kind === 'i' && !y));
+  useEffect(() => { if (lost) back(); else if (!document.activeElement || document.activeElement === document.body) head.current.focus({ preventScroll: true }); }, [lost]);
+  if (lost) return null;
+  const title = kind === 'me' ? t('me') : secName(x, i) || t('secName'), inner = kind === 'me' ? h(MeForm, A) : KINDS[x.k].f === 'text' ? h(TextForm, { ...A, x }) : KINDS[x.k].f === 'list' ? h(ListForm, { ...A, x }) : h(EntryForm, { ...A, x, y });
+  const enter = (e) => { if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || e.defaultPrevented) return; e.preventDefault(); const L = [...e.currentTarget.querySelectorAll('input:not([type=file]),select,.ed')], n = L[L.indexOf(e.target) + 1]; if (n) n.focus(); else e.target.blur(); };
+  return h('div.fm', { onKeyDown: enter }, h('div.fh', null, h('button.sq', { type: 'button', 'aria-label': t('back'), onClick: back }, ic('back')), h('h2', { ref: head, tabIndex: -1 }, title)), h('div.box', null, inner), wide && h('div.fb', null, h('button.go.wideb', { type: 'button', onClick: back }, t('done'))));
+}
+
+const Ask = ({ t, yes }) => h('div.ask', null, h('p', null, t('chkQ')), h('button', { type: 'button', onClick: yes }, t('chkY')));
+
+function MeForm({ s, cv, i, t, change, up }) {
+  const m = cv.me, first = useFirst(m, i), tag = (k) => 'me' + k + i, set = (p, k) => change((c) => ({ ...c, me: { ...c.me, ...p } }), tag(k)), W = (k) => (val) => change((c) => ({ ...c, me: marked({ ...c.me, [k]: pair(c.me[k], i, val) }, first, i) }), tag(k)), [bad, setBad] = useState(false);
+  const load = (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const im = new Image(), url = URL.createObjectURL(f);
+    im.onload = () => { const c = document.createElement('canvas'), a = Math.min(im.naturalWidth, im.naturalHeight); c.width = c.height = Math.min(480, a); c.getContext('2d').drawImage(im, (im.naturalWidth - a) / 2, (im.naturalHeight - a) / 3, a, a, 0, 0, c.width, c.height); URL.revokeObjectURL(url); setBad(false); set({ photo: c.toDataURL('image/jpeg', .85) }, 'ph' + Date.now()); };
+    im.onerror = () => { URL.revokeObjectURL(url); setBad(true); }; im.src = url;
+  };
+  const more = (id, p, words) => change((c) => { const me = { ...c.me, more: c.me.more.map((x) => (x.id === id ? { ...x, ...p(x) } : x)) }; return { ...c, me: words ? marked(me, first, i) : me }; }, tag(id));
+  return h(React.Fragment, null, !!m.chk[i] && h(Ask, { t, yes: () => set({ chk: i ? [m.chk[0], 0] : [0, m.chk[1]] }, 'ok') }),
+    h('div.photo', null, m.photo ? h('img', { src: m.photo, alt: t('photo') }) : null, h('label.pick2', { className: 'alt' }, h('input', { type: 'file', id: 'f-photo', accept: 'image/*', onChange: load }), m.photo ? t('phNew') : t('phAdd')), m.photo && h('button.link', { type: 'button', onClick: () => set({ photo: '' }, 'phx') }, t('phOff'))), bad && h('p.err', { role: 'alert' }, t('phBad')),
+    h(Field, { id: 'f-name', label: t('name'), v: m.name[i], on: W('name'), auto: 'name' }), h(Field, { id: 'f-job', label: t('job'), v: m.job[i], on: W('job') }),
+    h(Field, { id: 'f-mail', label: t('mail'), v: m.mail, on: (x) => set({ mail: x }, 'mail'), ltr: 1, type: 'email', auto: 'email' }), h(Field, { id: 'f-tel', label: t('tel'), v: m.tel, on: (x) => set({ tel: x }, 'tel'), ltr: 1, type: 'tel', auto: 'tel' }), h(Field, { id: 'f-city', label: t('city'), v: m.city[i], on: W('city') }),
+    m.more.map((x) => { const K = MORE[x.k]; return h('div.with', { key: x.id }, h(Field, { id: 'f-' + x.id, label: K.t[i], ltr: K.ltr, type: K.date ? 'date' : 'text', v: K.w ? x.w[i] : x.s, on: (val) => more(x.id, (o) => (K.w ? { w: pair(o.w, i, val) } : { s: val }), K.w) }), h('button.sq', { type: 'button', 'aria-label': t('del') + ': ' + K.t[i], onClick: () => change((c) => ({ ...c, me: { ...c.me, more: c.me.more.filter((z) => z.id !== x.id) } }), '', { toast: 'gone' }) }, ic('x'))); }),
+    h('fieldset.moreb', null, h('legend', null, t('more')), Object.keys(MORE).filter((k) => k === 'web' || k === 'other' || !m.more.some((x) => x.k === k)).map((k) => h('button', { key: k, type: 'button', onClick: () => change((c) => ({ ...c, me: { ...c.me, more: [...c.me.more, { id: uid(), k, s: '', w: ['', ''] }] } })) }, ic('plus', 16), MORE[k].t[i]))));
+}
+
+function TextForm({ x, i, t, change, inSec, s }) {
+  const first = useFirst(x, i);
+  return h(React.Fragment, null, !!x.chk[i] && h(Ask, { t, yes: () => change(inSec(x.id, (o) => ({ ...o, chk: i ? [o.chk[0], 0] : [0, o.chk[1]] }))) }), h(Rich, { id: 'f-x', label: secName(x, i), quiet: 1, v: x.x[i], i, on: (val) => change(inSec(x.id, (o) => marked({ ...o, x: pair(o.x, i, val) }, first, i)), 'x' + x.id + i) }));
+}
+
+function ListForm({ x, i, t, change, inSec, inItem, s }) {
+  const K = KINDS[x.k], first = useFirst(x, i), [fresh, setFresh] = useState(null), box = useRef();
+  const add = () => { const y = it(uid(), ['', '']); change(inSec(x.id, (o) => ({ ...o, items: [...o.items, y] }))); setFresh(y.id); };
+  useEffect(() => { if (!x.items.length) add(); }, []);
+  const key = (e, n) => { if (e.key !== 'Enter') return; e.preventDefault(); if (n < x.items.length - 1) box.current.querySelectorAll('.li input')[n + 1].focus(); else if (nameOf(x.items[n], i) || nameOf(x.items[n], 1 - i)) add(); };
+  const move = (a, b) => change(inSec(x.id, (o) => { const L = [...o.items]; if (b < 0 || b >= L.length) return o; const [y] = L.splice(a, 1); L.splice(b, 0, y); return { ...o, items: L }; }), 'mv' + x.id);
+  return h('div.stackb', { ref: box }, !!x.chk[i] && h(Ask, { t, yes: () => change(inSec(x.id, (o) => ({ ...o, chk: pair(o.chk, i, 0) }))) }), K.lv && h('label.tick.lvs', null, h('input', { type: 'checkbox', id: 'f-lvs', checked: x.lvs, onChange: (e) => change(inSec(x.id, (o) => ({ ...o, lvs: e.target.checked }))) }), h('span', null, t('lvOn'))), h('div', { 'data-list': 1 }, x.items.map((y, n) => {
+    const label = K.a[i] + ' ' + (n + 1);
+    return h('div.li', { key: y.id, 'data-n': n, onKeyDown: (e) => e.target.tagName === 'INPUT' && key(e, n) }, h(Grip, { name: label, n, move, i }),
+      h('div.lw', null, h(Field, { id: 'f-' + y.id, label, focus: fresh === y.id, v: y.a[i], on: (val) => change(inSec(x.id, (z) => marked({ ...z, items: z.items.map((o) => (o.id !== y.id ? o : { ...o, a: i ? [o.a[0], val] : [val, o.a[1] === (latin(o.a[0]) ? o.a[0] : '') ? (latin(val) ? val : '') : o.a[1]] })) }, first, i)), 'a' + y.id + i), cls: 'quiet' }), K.lv && x.lvs && h('select', { 'aria-label': t('lv') + ': ' + label, value: y.lv, onChange: (e) => { const lv = Number(e.target.value); change(inItem(x.id, y.id, (o) => ({ ...o, lv }))); } }, h('option', { value: -1 }, t('lvNo')), K.lv.map((z, j) => h('option', { key: j, value: j }, z[i]))), !nameOf(y, i) && nameOf(y, 1 - i) && h('em', null, t('none'))),
+      h('button.sq', { type: 'button', 'aria-label': t('del') + ': ' + (nameOf(y, i) || label), onClick: () => change(inSec(x.id, (o) => ({ ...o, items: o.items.filter((z) => z.id !== y.id) })), '', nameOf(y, 0) || nameOf(y, 1) ? { toast: 'gone' } : {}) }, ic('x')));
+  })), h('button.alt.wideb', { type: 'button', onClick: add }, ic('plus', 18), K.add[i]));
+}
+
+function EntryForm({ s, cv, x, y, i, t, change, inSec, inItem, swap, drop }) {
+  const K = KINDS[x.k], first = useFirst(y, i), n = x.items.indexOf(y), put = (p, k) => change(inItem(x.id, y.id, (o) => ({ ...o, ...p })), k + y.id), W = (k) => (val) => change(inItem(x.id, y.id, (o) => marked({ ...o, [k]: pair(o[k], i, val) }, first, i)), k + y.id + i), id = 'f-' + y.id;
+  return h(React.Fragment, null, !!y.chk[i] && h(Ask, { t, yes: () => put({ chk: i ? [y.chk[0], 0] : [0, y.chk[1]] }, 'ok') }),
+    x.k === 'own' && h(Field, { id: 'f-' + x.id, label: t('secName'), v: x.t[i], focus: !x.t[0] && !x.t[1], on: (z) => change(inSec(x.id, (o) => ({ ...o, t: i ? [o.t[0], z] : [z, o.t[1]] })), 'ren' + x.id + i) }),
+    h(Field, { id: id + 'a', label: K.a[i], v: y.a[i], on: W('a') }), h(Field, { id: id + 'b', label: K.b[i], v: y.b[i], on: W('b') }), K.c && h(Field, { id: id + 'c', label: t('city'), v: y.c[i], on: W('c') }),
+    K.ct && h(React.Fragment, null, h(Field, { id: id + 't', label: t('tel'), v: y.tel, ltr: 1, type: 'tel', on: (z) => put({ tel: z }, 'tel') }), h(Field, { id: id + 'm', label: t('mail'), v: y.mail, ltr: 1, type: 'email', on: (z) => put({ mail: z }, 'mail') })),
+    K.d && h('div.dates', null, h(When, { id: id + 'f', label: K.d === 2 ? t('from') : t('when'), v: y.from, i, on: (z) => put({ from: z }, 'from') }), K.d === 2 && h(When, { id: id + 'u', label: t('to'), v: y.now ? '' : y.to, i, off: y.now, on: (z) => put({ to: z }, 'to') }), K.d === 2 && h('label.tick', null, h('input', { type: 'checkbox', id: id + 'n', checked: y.now, onChange: (e) => put({ now: e.target.checked }, 'now') }), h('span', null, t('now')))),
+    K.link && h(Field, { id: id + 'l', label: t('link'), v: y.link, ltr: 1, mode: 'url', on: (z) => put({ link: z }, 'link') }),
+    K.x && h(Rich, { id: id + 'x', label: t('txt'), v: y.x[i], i, bullets: !/edu|certs|pubs|awards/.test(x.k), on: W('x') }),
+    h('div.menu', null, [['up', () => change(inSec(x.id, (o) => ({ ...o, items: swap(o.items, n, n - 1) }))), n === 0], ['down', () => change(inSec(x.id, (o) => ({ ...o, items: swap(o.items, n, n + 1) }))), n === x.items.length - 1], [y.off ? 'show' : 'hide', () => put({ off: !y.off }, 'off' + Date.now())], ['del', () => drop(inSec(x.id, (o) => ({ ...o, items: o.items.filter((z) => z.id !== y.id) })))]].map(([k, f, no]) => h('button', { key: k, type: 'button', disabled: no, className: k, onClick: f }, t(k)))));
+}
+
+/* ---------- Design ---------- */
+function Design({ s, cv, v, i, t, up, look, template, change, wide }) {
+  const ff = (s.fw === 'h' ? 'h' : 'f') + (i ? 'e' : 'a'), blank = !anyWords(cv, i) && !anyWords(cv, 1 - i), src = blank ? SHOW[0] : cv, own = Object.keys(cv.look.over).length > 0;
+  const pills = useRef();
+  useEffect(() => { const x = pills.current && pills.current.querySelector('[aria-pressed=true]'); if (x) x.scrollIntoView({ block: 'nearest', inline: 'center' }); }, [s.grp, i]);
+  useEffect(() => { if (wide || s.grp === 'font') FONTS[i].forEach((f) => needFont(f[1])); }, [i, s.grp, wide]);
+  const unit = { mx: t('mm'), my: t('mm') }, show = (k) => (k === 'hz' || k === 'nz' ? v.ts + v[k] : v[k]);
+  const G = {
+    tpl: () => h('div.tpls', null, TPLS.map((x) => h('button.sheetb', { key: x.k, type: 'button', 'aria-pressed': cv.look.tpl === x.k, onClick: () => template(x.k) }, h(Mini, { me: src.me, secs: src.secs, tpl: x.k, i, w: 116 }), h('b', null, x.t[i])))),
+    font: () => h(React.Fragment, null, h(Seg, { name: t('gFont'), v: s.fw, L: [['t', TX.fText], ['h', TX.fHead]], i, on: (z) => up({ fw: z }) }), h('div.fonts', null, s.fw === 'h' && h('button', { type: 'button', 'aria-pressed': !v[ff], onClick: () => look({ [ff]: '' }) }, t('same')), FONTS[i].map((f) => h('button', { key: f[0], type: 'button', 'aria-pressed': v[ff] === f[0], onClick: () => look({ [ff]: f[0] }), style: { fontFamily: "'" + f[1] + "','IBM Plex Sans Arabic',sans-serif", fontSize: 19 * f[3] + 'px' } }, h('span', null, f[2]), f[4] && h('small', null, t('like') + f[4]))))),
+    size: () => h('div.steps', null, SIZES.map(([k, lo, hi, d]) => h(Step, { key: k, name: t(k), v: v[k], show: h('bdi', null, show(k) + (unit[k] || '')), lo, hi, d, i, on: (z) => look({ [k]: z }, 'st' + k) }))),
+    col: () => h('div.cols', { role: 'group', 'aria-label': t('gCol') }, COLOURS.map(([c, n]) => h('button', { key: c, type: 'button', 'aria-pressed': v.c === c, 'aria-label': n[i], title: n[i], onClick: () => look({ c }) }, h('i', { style: { background: c } })))),
+    head: () => h('div.heads', null, HEADS.filter((x) => x[0] !== 'margin' || v.cols === 1).map(([k, n]) => h('button', { key: k, type: 'button', 'aria-pressed': v.hs === k, onClick: () => look({ hs: k }) }, h('span.demo', { style: { '--c': v.c } }, h('span', { className: 'hs-' + k }, h('span', null, KINDS.work.t[i]))), h('small', null, n[i])))),
+    lay: () => h('div.lays', null, LAYOUT.filter((x) => !x[3] || v.cols === x[3]).map(([k, n, L]) => h('div', { key: k }, h('span', null, n[i]), h(Seg, { name: n[i], v: v[k], L, i, on: (z) => look({ [k]: z }) }))))
+  };
+  const N = [['tpl', 'gTpl'], ['font', 'gFont'], ['size', 'gSize'], ['col', 'gCol'], ['head', 'gHead'], ['lay', 'gLay']], reset = own && h('button.alt.wideb', { type: 'button', onClick: () => change((c) => ({ ...c, look: { ...c.look, over: {} } })) }, t('reset'));
+  if (wide) return h('div.list', null, N.map(([k, n]) => h('section.card.gr', { key: k }, h('h2', null, t(n)), G[k]())), reset);
+  return h('div.dz', null, h('div.pills', { ref: pills, role: 'group', 'aria-label': t('design') }, N.map(([k, n]) => h('button', { key: k, type: 'button', 'aria-pressed': s.grp === k, onClick: () => up({ grp: k }) }, t(n)))), h('div.grb', { key: s.grp }, G[s.grp](), s.grp !== 'tpl' && reset));
+}
+
+/* ---------- Download ---------- */
+function Down({ cv, i, t, back, up }) {
+  const both = [anyWords(cv, i), anyWords(cv, 1 - i)], [on, setOn] = useState([both[0], both[1]]), left = [gaps(cv, i).length, gaps(cv, 1 - i).length];
+  const row = (j, name) => h('label.tick', { className: both[j] ? '' : 'no' }, h('input', { type: 'checkbox', id: 'd' + j, disabled: !both[j], checked: both[j] && on[j], onChange: (e) => setOn(j ? [on[0], e.target.checked] : [e.target.checked, on[1]]) }), h('span', null, name, !both[j] ? h('small', null, t('dlNo')) : left[j] > 0 && h('small.warn', null, i ? parts(left[j], i) + ' not written' : 'الناقص: ' + parts(left[j], i))));
+  /* with one language there is nothing to choose, and no word about the other one */
+  return h(Dialog, { title: t('dlT'), close: back, i }, (both[1] || !both[0]) && row(0, t('dlThis')), both[1] && row(1, t('dlOther')), h('button.go.wideb', { type: 'button', disabled: !(on[0] && both[0]) && !(on[1] && both[1]), onClick: () => { back(); up({ toast: 'dlNote' }); } }, ic('down'), t('dlB')),
+    h('div.keepf', null, h('p', null, t('only')), h('button.alt.wideb', { type: 'button', onClick: () => { back(); up({ toast: 'dlNote' }); } }, t('keep'))));
+}
+
+{
+  const boot = (d) => {
+    const old = d && d.cvs ? d : {};
+    (old.stack || []).forEach((x, n) => { try { history.pushState({ d: n + 1 }, ''); } catch (e) { /* no history here */ } });
+    ReactDOM.createRoot(document.getElementById('root')).render(h(App, { start: old }));
+  };
+  const H = window.claude && window.claude.hot;
+  if (H && H.ready) H.ready(boot); else boot((H && H.data) || {});
+}
+</script>
+</body>
+</html>
