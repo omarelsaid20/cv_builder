@@ -78,5 +78,5 @@ Only before a public launch: which country comes first, how much you can pay eac
 
 ## Next step
 
-1. **The owner reads [the build plan](../superpowers/plans/2026-12-25-cv-builder-test-version.md#for-the-owner).** The part "For the owner" is enough. No code before their yes. Then Claude builds stage 1: the page and the PDF.
+1. **The owner tries the test page on an Android phone and an iPhone.** [The list](../ui-ux/04-phone-trial.md) has the steps. The owner approved [the build plan](../superpowers/plans/2026-12-25-cv-builder-test-version.md#for-the-owner) on 25 December 2026, and stage 1, the page and the PDF, is built.
 2. **5 friends try [the test model](https://claude.ai/artifact/M2c58cmWGa7CSXHR4xLfNo).** This can happen at the same time. [The guide](../ui-ux/03-test-with-people.md) has the steps, the questions and a table to fill in.

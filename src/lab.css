@@ -1,0 +1,12 @@
+/* The test page for the owner */
+.trial{font:16px/1.6 system-ui,sans-serif;color:#10264A;background:#E1E3E4;margin:0;min-height:100vh}
+.trial main{max-width:820px;margin:0 auto;padding:12px;box-sizing:border-box}
+.trial form,.trial .box{display:grid;gap:12px;margin:0 0 16px}
+.trial label{display:grid;gap:4px}
+.trial select,.trial input,.trial button{font:inherit;min-height:44px;box-sizing:border-box;width:100%;border:1px solid #565C68;border-radius:6px;padding:6px 12px;background:#fff;color:inherit}
+.trial button{background:#10264A;border-color:#10264A;color:#fff;cursor:pointer}
+.trial button:hover{background:#28426E}
+.trial button:disabled{background:#565C68}
+.trial h1{font-size:20px;margin:4px 0 12px}
+.trial p{margin:0}
+.trial .device{direction:ltr;text-align:left;font-size:13px;color:#565C68;overflow-wrap:anywhere}

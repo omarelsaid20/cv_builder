@@ -34,7 +34,8 @@ const packed = new Map<string, Buffer>();      // compressed once
 createServer((request, response) => {
   let path: string;
   try { path = decodeURIComponent(new URL(request.url!, 'http://x').pathname); } catch { response.writeHead(400).end(); return; }
-  const file = resolve(join(root, path.endsWith('/') ? `${path}index.html` : path));
+  let file = resolve(join(root, path.endsWith('/') ? `${path}index.html` : path));
+  if (!extname(file)) file += '.html';      // /lab is lab.html
   let body: Buffer | undefined = file.startsWith(root + sep) && path !== '/_headers' ? read(file) : undefined, type = TYPES[extname(file)] ?? 'application/octet-stream';
   if (!body) { body = read(join(root, 'index.html')); type = TYPES['.html']; }      // Cloudflare answers with the website itself where there is no 404.html
   if (!body) { response.writeHead(404).end(); return; }

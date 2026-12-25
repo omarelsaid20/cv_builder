@@ -22,6 +22,6 @@ All on one Windows computer, in the engines of Chrome and Safari.
 | Do lines break at the same places? | Yes: 2,014 texts, in the test Chrome, in a real Edge and in Safari's engine, on screens from 1 to 3 dots per pixel |
 | How fast is it? | 0.03 to 0.4 seconds here with the fonts loaded. Not measured on a slow phone with this version |
 
-**The exception:** the Windows test version of Safari's engine draws Noto Naskh Arabic at jumping heights. The PDF is right. So this font is compared in Chrome only, and somebody must look at it on a real iPhone.
+**The exception:** the Windows test version of Safari's engine draws Noto Naskh Arabic at jumping heights. The PDF is right. So this font is compared in Chrome only, and somebody must look at it on a real iPhone. Added later the same day: it also lifts words that end with a small mark, such as جداً, in most Arabic fonts. Those are few on a page, so the comparison passes, but they need the same look on an iPhone.
 
 **Not tried:** a real phone, links inside WhatsApp and Facebook, Firefox.
