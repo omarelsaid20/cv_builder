@@ -1,0 +1,113 @@
+/* The CV page. Sizes are in pixels of a sheet of 794 x 1123, which is then scaled as a whole.
+   --c colour, --fs --hz --nz --jz sizes of text, titles, name and job, --hf font of titles, --lh line, --sg space between sections */
+.pages{display:grid;gap:18px}
+.pages:has(.number){gap:26px;padding-bottom:14px}
+.pg,.small{position:relative;direction:ltr;background:#fff;box-shadow:0 1px 4px rgba(16,38,74,.24)}
+.small{overflow:hidden}
+.number{position:absolute;bottom:-19px;left:0;right:0;margin:0;text-align:center;font-size:13px;line-height:19px;color:#3B4250}
+
+.sheet *{box-sizing:border-box;min-width:0;margin:0;padding:0;overflow-wrap:break-word}
+.sheet{position:absolute;top:0;left:0;width:794px;height:1123px;overflow:hidden;background:#fff;color:#15171C;transform-origin:0 0;font-size:var(--fs);font-weight:400;line-height:var(--lh);text-align:start;font-synthesis:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.sheet ul{list-style:none}
+.sheet .win{position:absolute;overflow:hidden}
+.sheet .flow{position:absolute}
+.sheet .back{position:absolute;bottom:0;background:color-mix(in srgb,var(--c) 11%,#fff)}
+.sheet .back.full{background:var(--c)}
+.sheet section+section,.sheet .phs+section{margin-top:var(--sg)}
+.sheet .keep,.sheet .eh{display:flow-root}
+
+/* header */
+.sheet h1{font-family:var(--hf);font-size:var(--nz);font-weight:700;line-height:1.25}
+.sheet[dir=rtl] h1{line-height:1.5}
+.sheet .job{font-size:var(--jz);line-height:1.4}
+.sheet .no{color:#6B7482;font-weight:400}
+.sheet .hd{position:absolute;display:flex;align-items:center;gap:24px}
+.sheet .hd .tx{flex:1}
+.sheet .hd-start,.sheet .hd-band{flex-direction:row-reverse}
+.sheet .hd-center{flex-direction:column;text-align:center;gap:10px}
+.sheet .hd-center .tx{width:100%}
+.sheet .hd-center .ct{justify-content:center}
+.sheet .hd-split .tx{flex:1 1 54%}
+.sheet .hd-split .ct{flex:0 1 auto;max-width:42%;margin:0}
+.sheet .hd-split .ct>span{overflow-wrap:anywhere}
+.sheet .hd-band{background:var(--c);color:#fff}
+.sheet .hd-start h1:not(.no),.sheet .hd-split h1:not(.no){color:var(--c)}
+.sheet .hd-band .no{color:#fff}
+.sheet .ph{width:calc(var(--fs)*7.2);height:calc(var(--fs)*7.2);object-fit:cover;flex:none;border-radius:50%;display:block}
+.sheet .ph.square{border-radius:4px}
+.sheet .side .ph{width:132px;height:132px;margin:0 auto}
+
+/* contacts */
+.sheet .ct{display:flex;flex-wrap:wrap;gap:1px 20px;margin-top:5px;color:#39404C}
+.sheet .ct>span{display:inline-flex;align-items:flex-start;gap:7px}
+.sheet .ct .icon{display:block;flex:none;color:var(--c);margin-top:calc((var(--fs)*var(--lh) - 13px)/2)}
+.sheet .ct.col{flex-flow:column nowrap;gap:3px}
+.sheet .side .ct{margin:0}
+.sheet .side .ct span,.sheet .side li,.sheet .side .fx{overflow-wrap:anywhere}
+
+/* titles of sections */
+.sheet h2{font-family:var(--hf);font-size:var(--hz);font-weight:700;line-height:1.35;margin-bottom:calc(var(--fs)*.45)}
+.sheet .t-line{color:var(--c);border-bottom:1.5px solid var(--c);padding-bottom:2px}
+.sheet .t-over{border-top:2px solid var(--c);padding-top:4px}
+.sheet .bar{display:block;width:2.2em;height:3px;background:var(--c);margin-top:3px}
+.sheet .t-box{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);padding:3px 10px}
+.sheet .t-mid{display:flex;align-items:center;gap:14px;color:var(--c)}
+.sheet .rule{flex:1;border-top:1px solid;opacity:.6}
+.sheet .t-plain,.sheet .t-margin{color:var(--c)}
+
+/* entries */
+.sheet .next{margin-top:calc(var(--sg)*.6)}
+.sheet .r{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
+.sheet b{font-weight:700}
+.sheet .r .d{flex:none}
+.sheet .d{color:#4C5462;white-space:nowrap}
+.sheet .b{color:#2B313B}
+.sheet .fx{display:flex;flex-wrap:wrap;gap:0 18px;color:#39404C;overflow-wrap:anywhere}
+
+/* texts. The point of a bullet stands on the line of its first words, in every font */
+.sheet .x ul{padding-inline-start:1.25em}
+.sheet .x li{position:relative}
+.sheet .dot{position:absolute;top:0;inset-inline-start:-.95em;font-style:normal;white-space:nowrap}
+.sheet .dot i{display:inline-block;width:.34em;height:.34em;border-radius:50%;background:var(--c);vertical-align:.14em}
+
+/* skills and languages */
+.sheet .ls{display:grid;grid-template-columns:1fr 1fr;gap:1px 26px}
+.sheet .ls.one{grid-template-columns:1fr;gap:3px}
+.sheet .ls li{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.sheet .ls.one li{justify-content:space-between}
+.sheet small{font-size:.92em;color:#4C5462}
+.sheet .tags{display:flex;flex-wrap:wrap;gap:7px;padding-top:2px}
+.sheet .tags>span{border:1px solid var(--c);border-radius:3px;padding:1px 10px;display:inline-flex;align-items:baseline;gap:7px}
+
+/* the dark side column */
+.sheet .hd-band .ct,.sheet .hd-band .ct .icon,.sheet .side.full,.sheet .side.full .ct,.sheet .side.full .ct .icon,.sheet .side.full .d,.sheet .side.full .b,.sheet .side.full .fx,.sheet .side.full small{color:#fff}
+.sheet .side.full h2{color:#fff;border-color:rgba(255,255,255,.55)}
+.sheet .side.full .bar,.sheet .side.full .dot i{background:#fff}
+.sheet .side.full .t-box{background:rgba(255,255,255,.16)}
+.sheet .side.full .tags>span{border-color:rgba(255,255,255,.7)}
+
+/* titles in the margin, and dates in a column of their own */
+.sheet.margin .main section{padding-inline-start:166px}
+.sheet.margin .main h2{width:146px;margin-bottom:0;line-height:1.2}
+.sheet.margin[dir=ltr] .main h2{float:left;margin-left:-166px}
+.sheet.margin[dir=rtl] .main h2{float:right;margin-right:-166px}
+.sheet.margin .main .solo{height:0}
+.sheet.dates-start .main .en{padding-inline-start:158px}
+.sheet.dates-start .main .own{width:146px;white-space:normal}
+.sheet .own .date{white-space:nowrap}
+.sheet.dates-start[dir=ltr] .main .own{float:left;margin-left:-158px}
+.sheet.dates-start[dir=rtl] .main .own{float:right;margin-right:-158px}
+
+/* only in the editor: the grey places of an empty CV, and the part that is open in the form */
+.sheet .ghost h2{opacity:.65}
+.sheet .ghost .keep>i{display:block;height:.55em;margin-top:.8em;background:#E3E7ED;border-radius:2px}
+.sheet .ghost .keep>i:nth-last-of-type(2){width:88%}
+.sheet .ghost .keep>i:last-of-type{width:62%}
+.sheet .side.full .ghost .keep>i{background:rgba(255,255,255,.25)}
+.live [data-part]{cursor:pointer}
+.live [data-part]:hover{background:#E8F4FF;box-shadow:0 0 0 6px #E8F4FF}
+.sheet .on,.live .on:hover{background:#9FD2FF;box-shadow:0 0 0 6px #9FD2FF}
+.live .side.full [data-part]:hover{background:rgba(255,255,255,.12);box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.sheet .side.full .on,.live .side.full .on:hover{background:rgba(255,255,255,.26);box-shadow:0 0 0 6px rgba(255,255,255,.26)}
+.live .hd-band:hover{background:var(--c);box-shadow:inset 0 0 0 5px #E8F4FF}
+.sheet .hd-band.on,.live .hd-band.on:hover{background:var(--c);box-shadow:inset 0 0 0 7px #9FD2FF}
