@@ -19,14 +19,14 @@ export const LETTERS: Record<FontPart, string> = {
 };
 export const COMMON = 'U+20,U+A0,U+60C,U+61B,U+61F,U+621-63A,U+640-655,U+660-669,U+670,U+6A4';      // the Arabic letters that all 12 fonts have
 
-const SPARE = 'plex';                        // draws the Arabic letters that the chosen font has not
-const PARTS: FontPart[] = ['arabic', 'latin', 'latin-ext'];
+export const SPARE = 'plex';                        // draws the Arabic letters that the chosen font has not
+export const PARTS: FontPart[] = ['arabic', 'latin', 'latin-ext'];
 
 function inside(ranges: string): (code: number) => boolean {
   const all = ranges.split(',').map((r) => r.slice(2).split('-').map((x) => parseInt(x, 16)));
   return (code) => all.some(([from, to = from]) => code >= from && code <= to);
 }
-const inPart = { arabic: inside(LETTERS.arabic), latin: inside(LETTERS.latin), 'latin-ext': inside(LETTERS['latin-ext']) }, inCommon = inside(COMMON);
+export const inPart = { arabic: inside(LETTERS.arabic), latin: inside(LETTERS.latin), 'latin-ext': inside(LETTERS['latin-ext']) }, inCommon = inside(COMMON);
 
 /* Arabic text never slants, so the slanted files of Amiri are left out. */
 const files = import.meta.glob<string>(['/node_modules/@fontsource/*/files/*-{arabic,latin,latin-ext}-{400,700}-{normal,italic}.woff', '!/node_modules/@fontsource/amiri/files/*-italic.woff'], { query: '?url', import: 'default', eager: true, exhaustive: true });
@@ -91,7 +91,7 @@ export function needsOf(cv: Cv, lang: Lang): FontNeed[] {
   return [...needs.values()];
 }
 
-const nameOf = (n: FontNeed) => `${n.key} ${n.part} ${n.weight} ${n.italic}`;
+export const nameOf = (n: FontNeed) => `${n.key} ${n.part} ${n.weight} ${n.italic}`;
 
 const bytes = new Map<string, Promise<ArrayBuffer>>();
 

@@ -4,6 +4,7 @@ import { asText } from '../cv/rich.ts';
 import { itemShows, kindOf, sectionName, sectionShows } from '../cv/shows.ts';
 import type { Block, Item, Lang, Part, Rich, Section as CvSection } from '../cv/types.ts';
 import type { SectionKind, Values } from '../lists/index.ts';
+import { mailTo, webTo } from './links.ts';
 
 type Draw = { lang: Lang; v: Values; side: boolean; open?: Part | null };
 
@@ -41,13 +42,13 @@ const Dates = ({ range }: { range: string }) => range.split(' – ').map((x, i, 
 
 function EntryTop({ item, kind, lang, v, side }: Draw & { item: Item; kind: SectionKind }): ReactNode {
   const title = item.title[lang].trim(), second = [item.second, item.city].map((w) => w[lang].trim()).filter(Boolean).join(comma(lang));
-  const range = kind.dates ? showRange(item, kind.dates, lang, v.dateForm) : '', at = side ? 'below' : v.dateAt, facts = [item.phone, item.email, item.link].map((x) => x.trim()).filter(Boolean);
+  const range = kind.dates ? showRange(item, kind.dates, lang, v.dateForm) : '', at = side ? 'below' : v.dateAt, facts = [{ text: item.phone.trim() }, { text: item.email.trim(), to: mailTo(item.email.trim()) }, { text: item.link.trim(), to: webTo(item.link.trim()) }].filter((x) => x.text);
   return <>
     {at === 'start' && <div className="d own">{range ? <Dates range={range} /> : '\u00a0'}</div>}
     <div className="r"><b>{title || second}</b>{at === 'end' && range && <span className="d">{range}</span>}</div>
     {title && second && <div className="b">{second}</div>}
     {at === 'below' && range && <div className="d">{range}</div>}
-    {facts.length > 0 && <div className="fx">{facts.map((x, i) => <bdi key={i} dir="ltr">{x}</bdi>)}</div>}
+    {facts.length > 0 && <div className="fx">{facts.map((x, i) => <bdi key={i} dir="ltr" data-to={x.to}>{x.text}</bdi>)}</div>}
   </>;
 }
 

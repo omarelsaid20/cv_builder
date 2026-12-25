@@ -58,7 +58,8 @@ export function letterWriter(doc: PDFKit.PDFDocument, font: Font) {
     hidden(text: string, x: number, y: number, size: number, width: number, rtl: boolean): void {
       const letters = [...text], each = ((width / letters.length) * 1000) / size;
       if (rtl) letters.reverse();
-      put(letters.map((letter) => code(blank, letter, each)).join(''), x, y, size);
+      /* Chrome's reader skips a text of one letter that draws nothing, so one gets a second code without room */
+      put(letters.map((letter) => code(blank, letter, each)).join('') + (letters.length === 1 ? code(blank, '\u200b', 0) : ''), x, y, size);
     },
 
     /* writes the font into the file */

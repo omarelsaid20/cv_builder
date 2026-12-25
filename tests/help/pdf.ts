@@ -55,11 +55,21 @@ export async function about(pdf: Uint8Array): Promise<{ title: string; lang: str
   return { title: info.Title ?? '', lang: info.Language ?? '', producer: info.Producer ?? '', creator: info.Creator ?? '' };
 }
 
+/* a picture of double size becomes 794 x 1123. Thin lines are drawn better in double size */
+export function half(double: PNG): PNG {
+  const width = double.width / 2, height = double.height / 2, out = new PNG({ width, height });
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) for (let c = 0; c < 4; c++) {
+    const at = (y * 2 * double.width + x * 2) * 4 + c, below = at + double.width * 4;
+    out.data[(y * width + x) * 4 + c] = (double.data[at] + double.data[at + 4] + double.data[below] + double.data[below + 4]) / 4;
+  }
+  return out;
+}
+
 /* one page as PDFium draws it, 794 x 1123 */
 export const picture = (pdf: Uint8Array, page: number): Promise<PNG> => pdfium(pdf, async (file) => {
-  const drawn = await file.getPage(page).render({ width: 794, height: 1123, render: 'bitmap' }), out = new PNG({ width: drawn.width, height: drawn.height });
+  const drawn = await file.getPage(page).render({ width: 1588, height: 2246, render: 'bitmap' }), out = new PNG({ width: drawn.width, height: drawn.height });
   out.data.set(drawn.data);
-  return out;
+  return half(out);
 });
 
 /* each point becomes the middle of the 9 points around it */

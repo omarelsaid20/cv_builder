@@ -103,7 +103,8 @@ const texts = {
   dlB: ['تنزيل PDF', 'Download PDF'],
   dlNo: ['غير مكتوبة بعد', 'Not written yet'],
   keep: ['حفظ ملف للتعديل لاحقاً', 'Save a file to edit later'],
-  only: ['السيرة محفوظة على هذا الجهاز فقط.', 'Your CV is saved on this device only.']
+  only: ['السيرة محفوظة على هذا الجهاز فقط.', 'Your CV is saved on this device only.'],
+  cv: ['السيرة الذاتية', 'CV']
 } satisfies Record<string, Both>;
 
 export type TextKey = keyof typeof texts;

@@ -57,3 +57,9 @@ test('hidden letters are read and not seen', async () => {
   expect((await widths(pdf)).reduce((a, b) => a + b)).toBeCloseTo(90, 1);
   expect(await dark(pdf)).toBe(0);
 });
+
+test('one hidden letter alone is read by both programs', async () => {
+  const pdf = await pdfOf('eb-garamond-latin', (w) => { w.draw('Zo', 20, 60, 20, false, true); w.hidden('✓', 60, 60, 20, 20, false); });
+  expect((await words(pdf)).flat()).toEqual(['Zo', '✓']);
+  expect(await letters(pdf)).toEqual([lettersOf(['Zo', '✓'])]);
+});
