@@ -10,6 +10,8 @@ import { measure, place } from './page/breaks.ts';
 import { loadFonts, needsOf } from './page/fonts.ts';
 import { Pages, WIDE } from './page/Pages.tsx';
 import { loadedPdf } from './pdf/load.ts';
+import { createApp, type App } from './state/app.ts';
+import { openStore } from './state/store.ts';
 
 const root = createRoot(document.getElementById('root')!);
 let drawings = 0;
@@ -37,6 +39,9 @@ const lab = {
     for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768));
     return btoa(text);
   },
+
+  /* what the screens use, with the real database, in English */
+  app: async (): Promise<App> => createApp(await openStore(), 1),
 
   /* for each column the first piece of every page */
   starts(): number[][] {
