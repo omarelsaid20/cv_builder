@@ -16,6 +16,16 @@ function yellow(hex: string): boolean {
   return hue >= 40 && hue <= 70;
 }
 
+/* what is wrong with one value of a look. undefined: nothing */
+export function wrongValue(lists: Lists, key: string, x: unknown): string | undefined {
+  const row = lists.layout.find((r) => r.key === key), size = lists.sizes.find((s) => s.key === key), choices = key === 'titles' ? lists.titles : row?.choices;
+  if (choices) return choices.some((c) => c.value === x) ? undefined : `no choice ${x} for ${key}`;
+  if (size) return typeof x === 'number' && x >= size.from && x <= size.to ? undefined : `${key} ${x} is not from ${size.from} to ${size.to}`;
+  if (key === 'colour') return lists.colours.some((c) => c.colour === x) ? undefined : `no colour ${x}`;
+  if (/^(font|headFont)(Ar|En)$/.test(key)) return (x === '' && key.startsWith('head')) || lists.fonts[key.endsWith('En') ? 1 : 0].some((f) => f.key === x) ? undefined : `no font ${x}`;
+  return `nobody knows ${key}`;
+}
+
 export function checkLists(lists: Lists): string[] {
   const out: string[] = [];
   const name = (at: string, [ar, en]: Both) => {
@@ -25,16 +35,7 @@ export function checkLists(lists: Lists): string[] {
     if (/[\u0600-\u06ff]/.test(en)) out.push(`${at}: the English name has Arabic letters`);
   };
   const once = (list: string, keys: (string | number)[]) => keys.forEach((k, i) => { if (keys.indexOf(k) !== i) out.push(`${list} ${k}: twice`); });
-  const values = (at: string, v: Partial<Values>) => {
-    for (const key of Object.keys(v) as (keyof Values)[]) {
-      const x = v[key]!, row = lists.layout.find((r) => r.key === key), size = lists.sizes.find((s) => s.key === key), choices = key === 'titles' ? lists.titles : row?.choices;
-      if (choices) { if (!choices.some((c) => c.value === x)) out.push(`${at}: no choice ${x} for ${key}`); }
-      else if (size) { if (typeof x !== 'number' || x < size.from || x > size.to) out.push(`${at}: ${key} ${x} is not from ${size.from} to ${size.to}`); }
-      else if (key === 'colour') { if (!lists.colours.some((c) => c.colour === x)) out.push(`${at}: no colour ${x}`); }
-      else if (/^(font|headFont)(Ar|En)$/.test(key)) { if (!(x === '' && key.startsWith('head')) && !lists.fonts[key.endsWith('En') ? 1 : 0].some((f) => f.key === x)) out.push(`${at}: no font ${x}`); }
-      else out.push(`${at}: nobody knows ${key}`);
-    }
-  };
+  const values = (at: string, v: Partial<Values>) => { for (const [key, x] of Object.entries(v)) { const wrong = wrongValue(lists, key, x); if (wrong) out.push(`${at}: ${wrong}`); } };
 
   once('sections', lists.kinds.map((k) => k.key));
   for (const k of lists.kinds) {

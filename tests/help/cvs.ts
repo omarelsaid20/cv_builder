@@ -39,6 +39,15 @@ export function onlyIn(cv: Cv, lang: Lang): Cv {
   };
 }
 
+/* example 1 half in English: without the English words of the job title, the first job, the degree, the third skill and the project, and the project is hidden */
+export const HALF: Cv = ((): Cv => {
+  const bare = onlyIn(E1, 0), gone = ['w1', 'e1', 's3', 'p1'];
+  return {
+    ...E1, me: { ...E1.me, job: bare.me.job },
+    sections: E1.sections.map((s, n) => ({ ...s, items: s.items.map((x, k) => (gone.includes(x.id) ? { ...bare.sections[n].items[k], hidden: x.id === 'p1' } : x)) }))
+  };
+})();
+
 /* the same thing without any id, to compare two CVs */
 export function noIds(x: unknown): unknown {
   if (Array.isArray(x)) return x.map(noIds);
