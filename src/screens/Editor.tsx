@@ -1,8 +1,9 @@
 /* The editor: Content or Design, and the CV page beside it. On a phone the page has its own tab, Preview. */
-import { memo, useCallback, useDeferredValue, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { memo, useCallback, useDeferredValue, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { tidy } from '../cv/rules.ts';
 import type { Part } from '../cv/types.ts';
 import { Icon, type IconName } from '../page/icons.tsx';
+import { keepFonts } from '../page/fonts.ts';
 import { Pages, WIDE } from '../page/Pages.tsx';
 import { usePlace, type Place, type Tab } from '../state/places.ts';
 import { AddSection, Content } from './Content.tsx';
@@ -62,6 +63,8 @@ export function Editor(): ReactNode {
   /* entries that were left empty go away with their form */
   useLayoutEffect(() => { app.amend((now) => tidy(now, open)); }, [open]);
   useLayoutEffect(() => () => app.amend((now) => tidy(now)), []);
+
+  useEffect(() => keepFonts(cv, lang ? 0 : 1), [cv, lang]);
 
   /* stays while one looks at Preview */
   const [group, setGroup] = useState<Group>('template');

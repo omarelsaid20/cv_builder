@@ -1,5 +1,6 @@
 /* Serves a built folder as Cloudflare Pages does: the rules of _headers, and compression.
    node tools/serve.ts dist-test --port 4173 --host        (--host: phones on the same Wi-Fi can open it) */
+import { createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
@@ -39,15 +40,14 @@ createServer((request, response) => {
   let body: Buffer | undefined = file.startsWith(root + sep) && path !== '/_headers' ? read(file) : undefined, type = TYPES[extname(file)] ?? 'application/octet-stream';
   if (!body) { body = read(join(root, 'index.html')); type = TYPES['.html']; }      // Cloudflare answers with the website itself where there is no 404.html
   if (!body) { response.writeHead(404).end(); return; }
-  const size = body.length, start = body.subarray(0, 2000).toString('latin1');
-
+  
   const headers: Record<string, string> = { 'content-type': type, 'cache-control': 'public, max-age=0, must-revalidate', vary: 'accept-encoding' }, set = new Set<string>();
   for (const rule of rulesOf(read(join(root, '_headers'))?.toString() ?? '')) if (fits(rule.path, path)) for (const [name, value] of rule.headers) {
     headers[name] = set.has(name) ? `${headers[name]}, ${value}` : value; set.add(name);
   }
   const accepts = String(request.headers['accept-encoding'] ?? ''), way = /^(text|application\/(json|manifest|wasm))|svg/.test(type) ? (accepts.includes('br') ? 'br' : accepts.includes('gzip') ? 'gzip' : '') : '';
   if (way) {
-    const key = `${way} ${file} ${size} ${start}`;
+    const key = `${way} ${createHash('sha1').update(body).digest('hex')}`;
     let small = packed.get(key);
     if (!small) { small = way === 'br' ? brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }) : gzipSync(body); packed.set(key, small); }
     body = small; headers['content-encoding'] = way;

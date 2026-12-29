@@ -1,4 +1,5 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { expect, type Download, type Locator, type Page } from '@playwright/test';
 import { toFile } from '../../src/cv/file.ts';
 import type { Cv } from '../../src/cv/types.ts';
 import type { Saved } from '../../src/state/store.ts';
@@ -48,3 +49,11 @@ export const saved = (page: Page): Promise<Saved[]> => page.evaluate(() => new P
   };
 }));
 export const kept = async (page: Page): Promise<Cv[]> => (await saved(page)).map((x) => x.cv);
+
+/* all files that this page gives from now on */
+export function files(page: Page) {
+  const got: Download[] = [];
+  page.on('download', (file) => got.push(file));
+  return { got, names: () => expect.poll(() => got.map((f) => f.suggestedFilename()), { timeout: 20_000 }) };
+}
+export const bytes = async (file: Download) => new Uint8Array(await readFile(await file.path()));

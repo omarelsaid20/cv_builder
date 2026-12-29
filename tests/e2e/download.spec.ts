@@ -1,8 +1,7 @@
-import { readFile } from 'node:fs/promises';
-import { chromium, devices, expect, test, webkit, type Download, type Page } from '@playwright/test';
+import { chromium, devices, expect, test, webkit, type Page } from '@playwright/test';
 import type { Cv } from '../../src/cv/types.ts';
 import { toFile } from '../../src/cv/file.ts';
-import { field, fresh, giveFile, kept, load, open, press } from '../help/app.ts';
+import { bytes, field, files, fresh, giveFile, kept, load, open, press } from '../help/app.ts';
 import { E1, HALF, named, noIds, withJob } from '../help/cvs.ts';
 import { words } from '../help/pdf.ts';
 
@@ -10,14 +9,6 @@ const sara = withJob({ title: ['', 'Nurse'], from: '2020-03', now: true });
 const box = (page: Page) => page.getByRole('dialog', { name: 'Download your CV' });
 const make = (page: Page) => box(page).getByRole('button', { name: 'Download PDF' });
 const window = (page: Page) => press(page, 'Download');
-const bytes = async (file: Download) => new Uint8Array(await readFile(await file.path()));
-
-/* all files that this page gives from now on */
-function files(page: Page) {
-  const got: Download[] = [];
-  page.on('download', (file) => got.push(file));
-  return { got, names: () => expect.poll(() => got.map((f) => f.suggestedFilename()), { timeout: 20_000 }) };
-}
 
 test('one language', async ({ page }) => {
   await load(page, sara);
