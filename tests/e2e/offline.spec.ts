@@ -40,6 +40,19 @@ test('the fonts of the other language are kept too', async ({ page, context }) =
   await names().toEqual(['Mariam-Hassan-CV-Arabic.pdf', 'Mariam-Hassan-CV-English.pdf']);
 });
 
+/* on a phone Content shows no page, so nothing there has asked for the fonts of the CV */
+test('a phone that never opened Preview', async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page); await kept(page);
+  await load(page, { ...E1, look: { template: 'clear', changes: { fontAr: 'naskh', fontEn: 'merri' } } });
+  const font = (name: string) => expect.poll(() => page.evaluate(async (name) => (await (await caches.open('cv-fonts')).keys()).filter((x) => x.url.includes(name)).length, name), { timeout: 15_000 });
+  await font('noto-naskh-arabic-arabic').toBe(2); await font('merriweather-latin-').toBe(2);
+  await context.setOffline(true);
+  const { names } = files(page);
+  await press(page, 'Download'); await press(page, 'Download PDF');
+  await names().toEqual(['Mariam-Hassan-CV-Arabic.pdf', 'Mariam-Hassan-CV-English.pdf']);
+});
+
 test.describe('a new version', () => {
   test.describe.configure({ mode: 'default' });              // one after the other: they use the same port
   const PORT = 4174, home = `http://localhost:${PORT}/`;

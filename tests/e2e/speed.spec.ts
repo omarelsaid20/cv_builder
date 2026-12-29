@@ -1,12 +1,10 @@
-/* A normal phone on slow internet. Run it alone: npx playwright test tests/e2e/speed.spec.ts --workers=1 */
+/* A normal phone on slow internet. Run it alone: npm run speed */
 import { expect, test, type Page } from '@playwright/test';
 import type { Cv, Lang } from '../../src/cv/types.ts';
 import { field, load, press } from '../help/app.ts';
 import { E1, E2, longCv, onlyIn } from '../help/cvs.ts';
 import { lab } from '../help/lab.ts';
 import { speak } from '../help/walk.ts';
-
-test.beforeEach(({}, info) => test.skip(info.project.name !== 'android', 'Only one browser can be slowed down, and it is measured as a phone'));
 
 /* 150 ms, 1.6 Mbit/s, a processor 4 times slower */
 async function slow(page: Page) {
@@ -83,7 +81,7 @@ test('the list', async ({ page }) => {
     await app.settled();
   }, Array.from({ length: 30 }, (_, n) => (n % 2 ? E1 : E2)));
   await page.goto('/');
-  await expect(page.locator('.shelf ul').first().locator('li')).toHaveCount(30);
+  await expect(page.locator('.shelf ul').first().locator('> li')).toHaveCount(30);
   await slow(page); await watch(page);
   await page.locator('.shelf .sheetb').nth(2).tap();
   await page.locator('.cards').waitFor();

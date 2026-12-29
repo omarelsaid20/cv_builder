@@ -64,7 +64,7 @@ export function Editor(): ReactNode {
   useLayoutEffect(() => { app.amend((now) => tidy(now, open)); }, [open]);
   useLayoutEffect(() => () => app.amend((now) => tidy(now)), []);
 
-  useEffect(() => keepFonts(cv, lang ? 0 : 1), [cv, lang]);
+  useEffect(() => keepFonts(cv), [cv]);
 
   /* stays while one looks at Preview */
   const [group, setGroup] = useState<Group>('template');

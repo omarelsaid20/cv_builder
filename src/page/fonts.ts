@@ -115,14 +115,16 @@ async function load(url: string): Promise<ArrayBuffer> {
   return answer.arrayBuffer();
 }
 
-/* The fonts of this CV in the other language, for when there is no internet later. When the browser has nothing else to do */
-export function keepFonts(cv: Cv, lang: Lang): () => void {
+/* The fonts of this CV in both languages, for when there is no internet later: the other language is not on the screen, and on a phone Content shows no page. When the browser has nothing else to do */
+export function keepFonts(cv: Cv): () => void {
   const wait = setTimeout(() => {
     const idle = globalThis.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 0));      // Safari has it only since a short time
-    idle(() => { for (const need of needsOf(cv, lang)) bytesOf(need).catch(() => { /* the next change tries again */ }); });
+    idle(() => { fetchFonts(cv, 0); fetchFonts(cv, 1); });
   }, 2000);
   return () => clearTimeout(wait);
 }
+
+export function fetchFonts(cv: Cv, lang: Lang): void { for (const need of needsOf(cv, lang)) bytesOf(need).catch(() => { /* who needs it tries again, and says so */ }); }
 
 const faces = new Map<string, Promise<FontFace>>();      // by name, in the order of their first use
 

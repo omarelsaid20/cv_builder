@@ -5,7 +5,7 @@ import { missing, written } from '../cv/rules.ts';
 import type { Lang } from '../cv/types.ts';
 import { Icon } from '../page/icons.tsx';
 import { FontMissing } from '../page/fonts.ts';
-import { loadedPdf } from '../pdf/load.ts';
+import { loadedPdf, preparePdf } from '../pdf/load.ts';
 import { forgets } from '../state/device.ts';
 import { save } from '../state/save.ts';
 import { fill, partsOf } from '../texts.ts';
@@ -16,6 +16,7 @@ export function Download({ close }: { close: () => void }): ReactNode {
   const [off, setOff] = useState<Lang[]>([]), [making, setMaking] = useState(false), [wrong, setWrong] = useState<'failed' | 'needsNet'>(), here = useRef(true);
   useEffect(() => { here.current = true; return () => { here.current = false; }; }, []);
   const wanted = ([0, 1] as const).filter((l) => written(cv, l) && !off.includes(l));
+  useEffect(() => preparePdf(cv, wanted), []);
 
   async function make() {
     setMaking(true); setWrong(undefined);

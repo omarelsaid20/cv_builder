@@ -13,6 +13,7 @@
     "prebuild:test": "node tools/font-names.ts",
     "build:test": "vite build --mode test",
     "e2e": "npm run build:test && playwright test",
+    "speed": "npm run build:test && playwright test --project=speed --no-deps",
     "serve": "node tools/serve.ts"
   },
   "dependencies": {
