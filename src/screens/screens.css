@@ -132,7 +132,7 @@ select:disabled{opacity:.45}
 .tb button{min-height:2.75rem;padding:0 .875rem;font-size:.9375rem}
 .tb .bold{font-weight:700}.tb .italic{font-style:italic}
 .tb [aria-pressed=true]{background:var(--navy);color:#fff}
-.ed{min-height:8.25rem;padding:.75rem .875rem;outline:0;overflow-wrap:anywhere;cursor:text}
+.ed{min-height:8.25rem;padding:.75rem .875rem;outline:0;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
 .ed ul{list-style:disc;padding-inline-start:1.25rem}.ed ol{margin:0;padding-inline-start:1.375rem}
 .photo{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
 .photo img{width:4.5rem;height:4.5rem;border-radius:50%;object-fit:cover}
