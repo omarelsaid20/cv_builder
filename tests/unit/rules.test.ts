@@ -54,6 +54,14 @@ test('AutoCAD goes to both, until the other one is changed', () => {
   expect(setListWord(newItem(), 1, 'Teamwork').title).toEqual(['', 'Teamwork']);      // never from English to Arabic
 });
 
+test('an English word does not go away when the Arabic one gets Arabic letters', () => {
+  const type = (from: Item, words: string[]) => words.reduce((x, v) => setListWord(x, 0, v, from), from).title;
+  expect(type(newItem({ title: ['', 'Excel'] }), ['E', 'Ex', 'Exc', 'Exce', 'Excel', 'إ', 'إك'])).toEqual(['إك', 'Excel']);      // written in English first
+  expect(type(newItem({ title: ['Excel', 'Excel'] }), ['Exce', 'E', '', 'إ', 'إكسل'])).toEqual(['إكسل', 'Excel']);
+  expect(type(newItem(), ['AutoCAD', 'أ', 'أوتوكاد'])).toEqual(['أوتوكاد', 'AutoCAD']);
+  expect(type(newItem(), ['A', 'Au', 'A', '', 'أ'])).toEqual(['أ', '']);      // taken back, so nothing is left of it
+});
+
 test('copied words alone are not an English CV', () => {
   const cv = { ...named('مريم', ''), sections: [newSection('skills', { items: [newItem({ title: ['Revit', 'Revit'] })] })] };
   expect([written(cv, 0), written(cv, 1)]).toEqual([true, false]);

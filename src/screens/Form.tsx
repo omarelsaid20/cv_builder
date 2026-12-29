@@ -15,7 +15,7 @@ type FieldProps = { label: string; value: string; onChange: (value: string) => v
 
 /* shared: the same in both languages, from left to right. Digits of Arabic keyboards become 0 to 9, and the cursor stays. quiet: only screen readers get the label. focus: when it is new */
 function Field({ label, value, onChange, shared, mode, auto = 'off', date, quiet, focus }: FieldProps): ReactNode {
-  return <label className={`f${quiet ? ' quiet' : ''}`}><span>{label}</span><input type={date ? 'date' : 'text'} value={value} dir={shared ? 'ltr' : undefined} inputMode={mode} autoComplete={auto} autoFocus={focus} onChange={(e) => {
+  return <label className={`f${quiet ? ' quiet' : ''}`}><span>{label}</span><input type={date ? 'date' : 'text'} max={date ? '9999-12-31' : undefined} value={value} dir={shared ? 'ltr' : undefined} inputMode={mode} autoComplete={auto} autoFocus={focus} onChange={(e) => {
     const box = e.currentTarget, text = shared ? digits(box.value) : box.value, at = box.selectionStart;
     if (text !== box.value) { box.value = text; box.setSelectionRange(at, at); }
     onChange(text);
@@ -127,7 +127,7 @@ function ListForm({ section, start }: { section: Section; start: Section }): Rea
     return <div className="li" key={item.id} data-card="" onKeyDown={(e) => enter(e, n)}>
       <Grip name={label} at={n} of={items.length} move={(from, to) => change((now) => ({ ...now, items: moved(now.items, from, to) }), 'move')} />
       <div className="lw">
-        <Field label={label} quiet value={item.title[lang]} focus={item.id === fresh} onChange={(value) => change((now) => mark({ ...now, items: now.items.map((x) => (x.id === item.id ? setListWord(x, lang, value) : x)) }, start, lang), `${item.id} ${lang}`)} />
+        <Field label={label} quiet value={item.title[lang]} focus={item.id === fresh} onChange={(value) => change((now) => mark({ ...now, items: now.items.map((x) => (x.id === item.id ? setListWord(x, lang, value, start.items.find((s) => s.id === x.id)) : x)) }, start, lang), `${item.id} ${lang}`)} />
         {kind.levels && section.levels && <select aria-label={`${t('lv')}: ${label}`} value={item.level} onChange={(e) => { const level = Number(e.currentTarget.value); app.change(inItem(section.id, item.id, (x) => ({ ...x, level }))); }}><option value={-1}>{t('lvNo')}</option>{kind.levels.map((name, i) => <option key={i} value={i}>{name[lang]}</option>)}</select>}
         {!word && write(item) && <em>{t('none')}</em>}
       </div>

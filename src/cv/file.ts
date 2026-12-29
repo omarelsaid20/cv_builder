@@ -8,7 +8,7 @@ const VERSION = 1;
 
 export const toFile = (cv: Cv): string => JSON.stringify({ app: 'cv', version: VERSION, cv });
 
-/* Nothing is taken over as it is: a new CV is built field by field, and the first wrong field stops it. */
+/* Nothing is taken over as it is: a new CV is built field by field, and the first wrong field stops it. But a wrong date, level or photo is only left out, because the words matter more. */
 type Any = Record<string, unknown>;
 function must(ok: boolean): asserts ok { if (!ok) throw new Error('not a saved CV'); }
 
@@ -17,10 +17,10 @@ const list = (x: unknown): unknown[] => { must(Array.isArray(x)); return x; };
 const text = (x: unknown): string => { must(typeof x === 'string'); return x; };
 const yes = (x: unknown): boolean => { must(typeof x === 'boolean'); return x; };
 const both = <T>(x: unknown, one: (x: unknown) => T): Both<T> => { const all = list(x); must(all.length === 2); return [one(all[0]), one(all[1])]; };
-const like = (form: RegExp) => (x: unknown): string => { const t = text(x); must(form.test(t)); return t; };
+const like = (form: RegExp) => (x: unknown): string => (typeof x === 'string' && form.test(x) ? x : '');
 
 const date = like(/^(\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?)?$/), photo = like(/^(data:image\/jpeg;base64,[A-Za-z0-9+/]+=*)?$/);
-const level = (x: unknown): number => { must(Number.isInteger(x) && (x as number) >= -1); return x as number; };
+const level = (x: unknown): number => (Number.isInteger(x) && (x as number) >= -1 ? (x as number) : -1);
 
 const span = (x: unknown): Span => { const s = object(x); return { text: text(s.text), ...(s.bold === true && { bold: true }), ...(s.italic === true && { italic: true }) }; };
 const block = (x: unknown): Block => { const b = object(x); return { ...(b.bullet === true && { bullet: true }), spans: list(b.spans).map(span) }; };

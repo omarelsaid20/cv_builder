@@ -114,6 +114,17 @@ test('when it fails', async ({ page }) => {
   await expect(box(page).getByText('The file was not made')).toHaveCount(0);
 });
 
+test('a web page in the place of a font is not kept', async ({ page }) => {
+  const other = { ...sara, look: { template: 'clear', changes: { fontEn: 'merri' } } };
+  await page.route(/merriweather.*\.woff/, (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<h1>Hello</h1>' }));
+  await load(page, other); await window(page); await make(page).click();
+  await expect(box(page).getByRole('alert')).toBeVisible();
+  await page.unroute(/merriweather.*\.woff/);
+  const { names } = files(page);
+  await box(page).getByRole('button', { name: 'Try again' }).click();
+  await names().toEqual(['Sara-Adel-CV-English.pdf']);
+});
+
 test('a font that is missing without internet', async ({ page }) => {
   await load(page, sara); await window(page);
   const { names } = files(page);

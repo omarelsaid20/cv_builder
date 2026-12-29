@@ -30,10 +30,12 @@ export const confirm = <P extends { check: Both<boolean> }>(part: P, lang: Lang)
 
 const latin = (text: string): string => (/[A-Za-z]/.test(text) && !/[\u0600-\u06ff]/.test(text) ? text : '');
 
-/* One skill, language or interest. A word in English letters on the Arabic screen goes into the English CV too, until another word is written there. */
-export function setListWord(item: Item, lang: Lang, value: string): Item {
+/* One skill, language or interest. start: the same one when the form opened. A word in English letters on the Arabic screen goes into the English CV too, until another word is written there.
+   The English word stays when the Arabic one gets Arabic letters. When the Arabic one is empty, the English one is again as it was at the start. */
+export function setListWord(item: Item, lang: Lang, value: string, start?: Item): Item {
   const [ar, en] = item.title;
-  return { ...item, title: lang ? [ar, value] : [value, en === latin(ar) ? latin(value) : en] };
+  if (lang) return { ...item, title: [ar, value] };
+  return { ...item, title: [value, en !== latin(ar) ? en : latin(value) || (value.trim() ? en : start?.title[1] ?? '')] };
 }
 
 /* the parts with words in the other language and none in this one, in the order of the screen */

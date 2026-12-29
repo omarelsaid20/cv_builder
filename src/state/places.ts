@@ -30,6 +30,9 @@ addEventListener('popstate', () => {
   show(next);
 });
 
+/* A browser remembers 50 steps and forgets the first ones. The list is the first of ours, so before that a new place takes the place of the last one. A window over a place still gets its step, because Back closes it. */
+const MOST = 40;
+
 /* Back needs a moment. A second tap in that time does not go back twice. */
 function leave(steps: number) {
   if (performance.now() - leaving < 500 && leaving) return;
@@ -41,6 +44,7 @@ const moves = {
   /* adds a step for Back. The list is the first step, so going there is going back */
   go(place: Place) {
     if (place.screen === 'home' && now.deep) return leave(now.deep);
+    if (now.deep >= (place.sheet ? MOST + 5 : MOST)) return moves.swap(place);
     const step = { place, deep: now.deep + 1 };
     history.pushState(step, '');
     show(step);

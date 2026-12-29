@@ -1,6 +1,6 @@
 /* A text box with bold, italic and bullets. The browser edits it, and we read only words, bold, italic, bullets and lines out of it. */
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ClipboardEvent, type ReactNode } from 'react';
-import { asText, pasted } from '../cv/rich.ts';
+import { asText, pasted, unsigned, withoutIcons } from '../cv/rich.ts';
 import type { Block, Rich, Span } from '../cv/types.ts';
 import type { TextKey } from '../texts.ts';
 import { useApp } from './parts.tsx';
@@ -29,11 +29,12 @@ function draw(rich: Rich): Node {
   return all;
 }
 
-/* lines without words are left out */
+/* Lines without words are left out. The bar above the keyboard of a phone writes a kept text without a paste, so the signs of bullets are taken out here too. */
 function read(box: HTMLElement): Rich {
   const all: Block[] = [];
   let spans: Span[] = [];
   function end(bullet: boolean) {
+    if (spans.length) { const first = unsigned(spans[0].text, bullet); bullet ||= first.bullet; spans = [{ ...spans[0], text: first.text }, ...spans.slice(1).map((s) => ({ ...s, text: withoutIcons(s.text) }))].filter((s) => s.text); }
     if (spans.some((s) => s.text.trim())) all.push({ ...(bullet && { bullet: true as const }), spans });
     spans = [];
   }

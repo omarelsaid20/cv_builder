@@ -155,6 +155,22 @@ test('Back', async ({ page }) => {
   await expect(row).toBeFocused();
 });
 
+test('after very many steps the list is still there', async ({ page }) => {
+  test.skip(!narrow(page), 'Wide windows show the page beside the form');
+  test.setTimeout(90_000);
+  await load(page, E1);
+  for (let n = 0; n < 30; n++) {                             // a browser remembers 50 steps
+    await press(page, 'Preview');
+    await page.locator('.pvw h1').click();
+    await expect(field(page, 'Full name')).toBeVisible();
+  }
+  await press(page, 'Download');
+  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
+  await expect(field(page, 'Full name')).toBeVisible();
+  await press(page, 'Your CVs');
+  await expect(button(page, 'New CV')).toBeVisible();
+});
+
 test('the page was thrown away', async ({ page }) => {
   await fresh(page);
   await press(page, 'Personal details');

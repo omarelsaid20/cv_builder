@@ -14,14 +14,19 @@ test('a file gives back the same CV with new ids', () => {
 test.each([
   '', 'hello', '{}', '[]', 'null', toFile(E1).slice(0, -5),
   changed((f) => { f.version = 2; }),
-  changed((f) => { f.cv.me.photo = 'https://x.example/a.jpg'; }),
   changed((f) => { f.cv.sections[0].kind = 'spy'; }),
-  changed((f) => { f.cv.sections[1].items[0].level = '9'; }),
   changed((f) => { f.cv.sections[1].items[0].title = ['a']; }),
-  changed((f) => { f.cv.sections[1].items[0].from = 'May'; }),
-  changed((f) => { f.cv.me.details = [{ kind: 'birth', fact: 'yesterday', words: ['', ''] }]; }),
   changed((f) => { f.cv.sections[0].text[1] = [{ spans: 'x' }]; })
 ])('refuses file %#', (text) => expect(fromFile(text)).toBeNull());
+
+test('a wrong date, level or photo is left out, and every word stays', () => {
+  const back = fromFile(changed((f) => {
+    f.cv.me.photo = 'https://x.example/a.jpg'; f.cv.me.details = [{ kind: 'birth', fact: '19985-04-12', words: ['', ''] }];
+    Object.assign(f.cv.sections[1].items[0], { from: 'May', to: '2020-13', level: '9' });
+  }))!, job = E1.sections[1].items[0];
+  expect(back.me).toMatchObject({ photo: '', name: E1.me.name, details: [{ kind: 'birth', fact: '' }] });
+  expect(back.sections[1].items[0]).toMatchObject({ title: job.title, text: job.text, from: '', to: '', level: -1 });
+});
 
 test('takes only what a CV has', () => {
   expect(noIds(fromFile(changed((f) => { f.cv.me.extra = f.cv.extra = f.cv.sections[1].items[0].extra = 1; }))!)).toEqual(noIds(E1));

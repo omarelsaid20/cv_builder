@@ -26,6 +26,11 @@ test('from and to', () => {
 
 test('the words of a text', () => expect(asText(bullets([{ text: 'Led ' }, { text: 'three', bold: true }, { text: ' sites' }], 'and more'))).toBe('Led three sites and more'));
 
+test('the bullets of old CVs, also behind marks that nobody sees', () => {
+  expect(pasted('\uf0b7 A\n\u200f• B\n●C\n○ D\n■ E\n➢ F\n✓ G\n\u202b▪ H')).toEqual([...'ABCDEFGH'].map((text) => ({ bullet: true, text })));
+  expect(pasted('Call \uf0951 *5')).toEqual([{ bullet: false, text: 'Call 1 *5' }]);      // no font draws the letters of icon fonts
+});
+
 test('pasted text becomes lines and bullets', () => {
   expect(pasted('•\tSupervised a tower\r\n· Checked drawings\n\n- 3 schools')).toEqual(['Supervised a tower', 'Checked drawings', '3 schools'].map((text) => ({ bullet: true, text })));
   expect(pasted('Grade: very good\n2019-2022\n-5 degrees')).toEqual(['Grade: very good', '2019-2022', '-5 degrees'].map((text) => ({ bullet: false, text })));

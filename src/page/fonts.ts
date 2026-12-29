@@ -110,7 +110,7 @@ async function load(url: string): Promise<ArrayBuffer> {
   const kept = await box?.match(url).catch(() => undefined);
   if (kept) return kept.arrayBuffer();
   const answer = await fetch(url).catch(() => undefined);
-  if (!answer?.ok) throw new FontMissing();
+  if (!answer?.ok || /html/i.test(answer.headers.get('content-type') ?? '')) throw new FontMissing();      // some networks answer with a page of their own
   await box?.put(url, answer.clone()).catch(() => undefined);      // a full disk is no reason to stop
   return answer.arrayBuffer();
 }

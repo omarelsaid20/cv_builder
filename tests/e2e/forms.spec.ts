@@ -84,6 +84,31 @@ test('a paste with and without bullets, into the profile', async ({ page }) => {
   await expect.poll(async () => (await section(page)).text[1]).toEqual([{ spans: [{ text: 'Nurse' }] }, ...bullets('One', 'Two'), { spans: [{ text: 'Thanks' }] }]);
 });
 
+test('bullets from an old CV', async ({ page }) => {
+  await job(page);
+  await paste(page, 'Details', '\uf0b7 One\n\u200f• Two\n● Three\n•Four\n➢ Five\n\uf0a7\tSix');      // the first and the last come from Word through a PDF, and no font draws them
+  await details(page).toEqual(bullets('One', 'Two', 'Three', 'Four', 'Five', 'Six'));
+});
+
+/* the bar above the keyboard of a phone writes the text without a paste */
+test('a bullet that comes without a paste', async ({ page }) => {
+  await job(page);
+  await page.keyboard.insertText('• One');
+  await details(page).toEqual(bullets('One'));
+  await fresh(page); await press(page, 'Write'); await field(page, 'Profile').click();
+  await page.keyboard.insertText('- 5 degrees');
+  await expect.poll(async () => (await section(page)).text[1]).toEqual([{ spans: [{ text: '- 5 degrees' }] }]);      // not in a list: as it was typed
+});
+
+test('a year of 5 digits', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'Its test engine on Windows has no date field');
+  await fresh(page); await press(page, 'Personal details'); await press(page, 'Date of birth');
+  await field(page, 'Date of birth').focus(); await page.keyboard.type('04121998'); await page.keyboard.type('5');
+  const seen = await field(page, 'Date of birth').inputValue();
+  expect(seen).toMatch(/^\d{4}-04-12$/);
+  await expect.poll(async () => (await me(page)).details[0].fact).toBe(seen);
+});
+
 test('bold', async ({ page }) => {
   await job(page);
   await page.keyboard.type('a'); await page.keyboard.press('Shift+ArrowLeft'); await press(page, 'Bold');
