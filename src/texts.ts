@@ -1,4 +1,4 @@
-import type { Both } from './cv/types.ts';
+import type { Both, Lang } from './cv/types.ts';
 
 /* Every text of the screens: [Arabic, English]. */
 const texts = {
@@ -104,8 +104,32 @@ const texts = {
   dlNo: ['غير مكتوبة بعد', 'Not written yet'],
   keep: ['حفظ ملف للتعديل لاحقاً', 'Save a file to edit later'],
   only: ['السيرة محفوظة على هذا الجهاز فقط.', 'Your CV is saved on this device only.'],
-  cv: ['السيرة الذاتية', 'CV']
+  cv: ['السيرة الذاتية', 'CV'],
+  making: ['جارٍ تجهيز الملف', 'Making your file'],
+  failed: ['لم يكتمل تجهيز الملف', 'The file was not made'],
+  again: ['إعادة المحاولة', 'Try again'],
+  safari: ['قد يحذف Safari السيرة إذا مرت 7 أيام دون فتح الموقع. من الأفضل حفظ الملف.', 'Safari can delete your CV if you do not open this website for 7 days. Keep the file.'],
+  badFile: ['هذا الملف ليس سيرة محفوظة', 'This file is not a saved CV'],
+  notKept: ['هذا المتصفح لن يحتفظ بالسيرة. من الأفضل حفظ ملف قبل الإغلاق.', 'This browser will not keep your CV. Save a file before you close it.'],
+  openIn: ['من الأفضل فتح الصفحة في Safari أو Chrome. هنا لا يمكن حفظ السيرة.', 'Open this page in Safari or Chrome. Your CV cannot be saved here.'],
+  copyLink: ['نسخ الرابط', 'Copy the link'],
+  copied: ['تم نسخ الرابط', 'Link copied'],
+  needsNet: ['هذا الخط يحتاج إلى الإنترنت أول مرة', 'This font needs the internet the first time'],
+  crash: ['لم تُفتح هذه الشاشة. السيرة ما زالت محفوظة.', 'This screen did not open. Your CV is still saved.'],
+  moved: ['{name}: {n} من {all}', '{name}: {n} of {all}'],
+  licences: ['الخطوط والتراخيص', 'Fonts and licences'],
+  gaps: ['الناقص بالعربية: {parts}', '{parts} not in English yet'],
+  gapsIn: ['الناقص: {parts}', '{parts} not written']
 } satisfies Record<string, Both>;
 
 export type TextKey = keyof typeof texts;
 export const TEXTS: Record<TextKey, Both> = texts;
+
+/* puts words into the places of a text, such as {name} */
+export const fill = (text: string, words: Record<string, string | number>): string => text.replace(/\{(\w+)\}/g, (_, key: string) => String(words[key]));
+
+/* "4 parts" */
+export function partsOf(n: number, lang: Lang): string {
+  if (lang) return `${n} part${n === 1 ? '' : 's'}`;
+  return n === 1 ? 'جزء واحد' : n === 2 ? 'جزءان' : n < 11 ? `${n} أجزاء` : `${n} جزءاً`;
+}
