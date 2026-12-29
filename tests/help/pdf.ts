@@ -32,8 +32,8 @@ export async function words(pdf: Uint8Array): Promise<string[][]> {
   });
 }
 
-/* the letters of these words in sorted order, without brackets, because PDFium turns those around */
-export const lettersOf = (list: string[]): string => [...plain(list.join('')).replace(/[\s()[\]{}<>«»]/g, '')].sort().join('');
+/* the letters of these words in sorted order, without brackets and the like, because PDFium turns those around */
+export const lettersOf = (list: string[]): string => [...plain(list.join('')).replace(/[\s()[\]{}<>«»‹›≤≥]/g, '')].sort().join('');
 
 let library: Promise<PDFiumLibrary> | undefined;
 async function pdfium<T>(pdf: Uint8Array, read: (file: Awaited<ReturnType<PDFiumLibrary['loadDocument']>>) => Promise<T> | T): Promise<T> {
@@ -83,11 +83,21 @@ function blurred({ width, height, data }: PNG): Float32Array {
   return out;
 }
 
-/* the part of the points where a colour differs clearly */
-export function difference(a: PNG, b: PNG): number {
+const SPOT = { wide: 10, high: 16, step: 2 };      // about as big as one letter
+
+/* Where a colour differs clearly. page: the part of all points. spot: the part of the points in the worst place as big as a letter, and where that is */
+export function difference(a: PNG, b: PNG): { page: number; spot: number; at: [number, number] } {
   if (a.width !== b.width || a.height !== b.height) throw new Error(`sizes differ: ${a.width} x ${a.height}, ${b.width} x ${b.height}`);
-  const one = blurred(a), two = blurred(b);
-  let bad = 0;
-  for (let i = 0; i < one.length; i += 3) if ([0, 1, 2].some((c) => Math.abs(one[i + c] - two[i + c]) > 70)) bad++;
-  return bad / (a.width * a.height);
+  const { width, height } = a, one = blurred(a), two = blurred(b), sums = new Uint32Array((width + 1) * (height + 1)), sum = (x: number, y: number) => sums[y * (width + 1) + x];      // sums: all clear differences above and left of a point
+  for (let y = 0; y < height; y++) for (let x = 0, row = 0; x < width; x++) {
+    const i = (y * width + x) * 3;
+    if ([0, 1, 2].some((c) => Math.abs(one[i + c] - two[i + c]) > 70)) row++;
+    sums[(y + 1) * (width + 1) + x + 1] = sum(x + 1, y) + row;
+  }
+  let most = 0, at: [number, number] = [0, 0];
+  for (let y = 0; y + SPOT.high <= height; y += SPOT.step) for (let x = 0; x + SPOT.wide <= width; x += SPOT.step) {
+    const n = sum(x + SPOT.wide, y + SPOT.high) - sum(x, y + SPOT.high) - sum(x + SPOT.wide, y) + sum(x, y);
+    if (n > most) { most = n; at = [x, y]; }
+  }
+  return { page: sum(width, height) / (width * height), spot: most / (SPOT.wide * SPOT.high), at };
 }

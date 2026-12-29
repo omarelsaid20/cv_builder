@@ -49,8 +49,12 @@ const wayOf = (letter: string) => (!WORD.test(letter) ? 0 : ARABIC.test(letter) 
 
 type Piece = Box & { text: string; way: number; own: number; file: FontFile | null; mid: number; from: number; to: number; gap: boolean };      // way: 1 to the right, -1 to the left, 0 not known. own: the way of its letters by themselves. gap: a space stands before it
 
-/* the parts of one text that stand on one line, go in one direction and use one font file */
-function piecesOf(node: Text, own: number, pick: (letter: string) => FontFile | null): Piece[] {
+const middle = (b: Box) => ({ x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2 });
+/* where b stands, seen from a: 1 to the right, -1 to the left, 0 on another line */
+const sideOf = (a: Box | undefined, b: Box | undefined) => (!a || !b || Math.abs(middle(a).y - middle(b).y) > Math.min(a.bottom - a.top, b.bottom - b.top) / 2 ? 0 : middle(b).x >= middle(a).x ? 1 : -1);
+
+/* the parts of one text that stand on one line, go in one direction and use one font file. before: the place of the text before it in the same paragraph */
+function piecesOf(node: Text, own: number, pick: (letter: string) => FontFile | null, before: Box | undefined): Piece[] {
   const range = document.createRange(), out: Piece[] = [];
   let now: Piece | undefined, gap = false, space: { left: number; right: number } | undefined;      // space: one that may stay inside the piece
   for (const { 0: letter, index } of node.data.matchAll(LETTER)) {
@@ -58,8 +62,8 @@ function piecesOf(node: Text, own: number, pick: (letter: string) => FontFile | 
     const all = [...range.getClientRects()], r = all.find((x) => x.width > 0) ?? all[0];
     if (/^\s/.test(letter)) {
       gap = true;
-      /* It stays inside the piece when it comes from the same font. Then it is as wide as the one in the PDF. */
-      space = now && r?.width && Math.abs(r.top - now.top) < 2 && pick(' ')?.need.key === now.file?.need.key ? r : undefined;
+      /* It stays inside the piece when it touches it and comes from the same font. Then it is as wide as the one in the PDF. */
+      space = now && r?.width && Math.abs(r.top - now.top) < 2 && Math.min(Math.abs(r.left - now.right), Math.abs(r.right - now.left)) < NEAR && pick(' ')?.need.key === now.file?.need.key ? r : undefined;
       if (!space) now = undefined;
       continue;
     }
@@ -83,9 +87,10 @@ function piecesOf(node: Text, own: number, pick: (letter: string) => FontFile | 
     const all = [...range.getClientRects()].filter((r) => r.width > 0 && Math.abs(r.top - p.top) < 2);
     if (all.length) { p.left = Math.min(...all.map((r) => r.left)); p.right = Math.max(...all.map((r) => r.right)); }
   }
-  /* a single letter goes its own way, and signs go with their neighbours, or with the line */
+  /* A single letter goes its own way. A sign goes to the side where it stands, seen from the text before it, and to the side where the next text stands.
+     When these two differ, it stands at the edge of words that go against the line, and it belongs to them. */
   for (const p of out) p.way ||= p.own;
-  out.forEach((p, i) => { if (!p.way) { const before = out[i - 1]?.way || own, after = out[i + 1]?.way || own; p.way = before === after ? before : own; } });
+  out.forEach((p, i) => { if (!p.way) { const from = sideOf(out[i - 1] ?? before, p), to = sideOf(p, out[i + 1]); p.way = from && to && from !== to ? -own : from || to || own; } });
   /* Programs turn an Arabic text around, but not one of signs only. So those are written one by one. */
   return out.flatMap((p) => {
     if (p.way > 0 || p.own || p.text.length === 1) return [p];
@@ -98,6 +103,13 @@ function piecesOf(node: Text, own: number, pick: (letter: string) => FontFile | 
       return [one];
     });
   });
+}
+
+/* the paragraph of a text */
+function partOf(node: Text): Element {
+  let part = node.parentElement!;
+  while (getComputedStyle(part).display === 'inline' && part.parentElement) part = part.parentElement;
+  return part;
 }
 
 const PATHS = 24;                            // icons are drawn in a field of 24 x 24
@@ -127,17 +139,17 @@ export function readPage(sheet: HTMLElement, files: FontFile[]): Mark[] {
   }
 
   /* Texts. A real space follows a text when there was one, and also at the end of a line or a part. */
-  let last: { mark: TextMark; box: Box } | undefined, gap = false;
+  let last: { mark: TextMark; box: Box; part: Element } | undefined, gap = false;
   function text(node: Text, clip: Box, seen: number) {
-    const cs = getComputedStyle(node.parentElement!), size = parseFloat(cs.fontSize), css = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, colour = colourOf(cs.color, seen).text;
-    for (const p of piecesOf(node, cs.direction === 'rtl' ? -1 : 1, pickOf(cs))) {
-      const mid = { x: (p.left + p.right) / 2, y: (p.top + p.bottom) / 2 };
+    const cs = getComputedStyle(node.parentElement!), size = parseFloat(cs.fontSize), css = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, colour = colourOf(cs.color, seen).text, part = partOf(node);
+    for (const p of piecesOf(node, cs.direction === 'rtl' ? -1 : 1, pickOf(cs), last?.part === part ? last.box : undefined)) {
+      const mid = middle(p);
       if (mid.x < clip.left || mid.x > clip.right || mid.y < clip.top || mid.y > clip.bottom) continue;      // on another page
-      const touch = last && Math.abs((last.box.top + last.box.bottom) / 2 - mid.y) < 4 && Math.max(p.left - last.box.right, last.box.left - p.right) < 1;
+      const touch = last && Math.abs(middle(last.box).y - mid.y) < 4 && Math.max(p.left - last.box.right, last.box.left - p.right) < 1;
       if (last && (gap || p.gap || !touch)) last.mark.space = true;
       gap = false;
       const mark: TextMark = { kind: 'text', text: p.text, x: x(p.left), y: y(p.top) + baseOf(cs), width: p.right - p.left, size, rtl: p.way < 0, space: false, colour, font: p.file?.need ?? null, css };
-      out.push(mark); last = { mark, box: p };
+      out.push(mark); last = { mark, box: p, part };
     }
     if (/\s$/.test(node.data)) gap = true;
   }

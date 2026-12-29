@@ -6,7 +6,7 @@ type Ref = { data: object; end(content?: string | Uint8Array): void };
 type Code = { drawing: number; letter: string; width: number };      // drawing: its number in the small font of this PDF. width: in thousandths of the size
 
 const SPACE = 280;                            // the width of a space at the end of a text
-const MIRROR: Record<string, string> = { '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '<': '>', '>': '<', '«': '»', '»': '«' };
+const MIRROR: Record<string, string> = { '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '<': '>', '>': '<', '«': '»', '»': '«', '‹': '›', '›': '‹', '≤': '≥', '≥': '≤' };
 const turned = (letter: string) => MIRROR[letter] ?? letter;
 
 const hex = (n: number) => n.toString(16).padStart(4, '0');
@@ -33,9 +33,12 @@ export function letterWriter(doc: PDFKit.PDFDocument, font: Font) {
   };
 
   return {
-    /* y: the line that the letters stand on. space: a real space follows. The colour is the fill colour of the document */
-    draw(text: string, x: number, y: number, size: number, rtl: boolean, space: boolean): void {
-      const run = rtl ? font.layout([...text].map(turned).join(''), [], 'arab', null, 'rtl') : font.layout(text, [], undefined, null, 'ltr'), scale = size / font.unitsPerEm;
+    /* y: the line that the letters stand on. width: of the text on the page. space: a real space follows. The colour is the fill colour of the document */
+    draw(text: string, x: number, y: number, size: number, width: number, rtl: boolean, space: boolean): void {
+      const lay = (script: string | undefined) => font.layout(rtl ? [...text].map(turned).join('') : text, [], script, null, rtl ? 'rtl' : 'ltr'), scale = size / font.unitsPerEm;
+      let run = lay(rtl ? 'arab' : undefined);
+      /* Some fonts have other digits and signs for Arabic lines, and Chrome uses them, but not Safari. The width shows which ones are on the page */
+      if (!/\p{L}/u.test(text)) { const other = lay(rtl ? 'latn' : 'arab'), far = (r: typeof run) => Math.abs(r.advanceWidth * scale - width); if (far(other) < far(run) - 0.05) run = other; }
       const units: { drawing: number; letter: string; width: number }[] = [], shapes: [string, number, number][] = [];
       let pen = x, start = x;
       run.glyphs.forEach((glyph, i) => {      // from left to right, also in Arabic

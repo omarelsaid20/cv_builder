@@ -20,7 +20,8 @@ async function pdfOf(file: string, write: (writer: ReturnType<typeof letterWrite
   await done;
   return Buffer.concat(parts);
 }
-const one = (file: string, text: string, rtl: boolean) => pdfOf(file, (w) => w.draw(text, 40, 60, 20, rtl, false));
+const wide = (file: string, text: string) => { const font = open(file); return (font.layout(text).advanceWidth / font.unitsPerEm) * 20; };
+const one = (file: string, text: string, rtl: boolean) => pdfOf(file, (w) => w.draw(text, 40, 60, 20, wide(file, text), rtl, false));
 const dark = async (pdf: Uint8Array) => { const { data } = await picture(pdf, 0); let n = 0; for (let i = 0; i < data.length; i += 4) if (data[i] < 128) n++; return n; };
 
 test.each<[string, string, boolean, string[]]>([
@@ -41,14 +42,14 @@ test('the letters are drawn, also the dots that a font moves', async () => {
 });
 
 test('a space at the end is a real one, on the side where the text ends', async () => {
-  const wide = (file: string, text: string) => { const font = open(file); return (font.layout(text).advanceWidth / font.unitsPerEm) * 20; }, gap = 0.28 * 20;
-  const en = await pdfOf('eb-garamond-latin', (w) => { w.draw('Site', 40, 60, 20, false, true); w.draw('Engineer', 40 + wide('eb-garamond-latin', 'Site') + gap, 60, 20, false, false); });
+  const gap = 0.28 * 20;
+  const en = await pdfOf('eb-garamond-latin', (w) => { w.draw('Site', 40, 60, 20, 0, false, true); w.draw('Engineer', 40 + wide('eb-garamond-latin', 'Site') + gap, 60, 20, 0, false, false); });
   expect(await words(en)).toEqual([['Site', 'Engineer']]);
   expect((await widths(en)).reduce((a, b) => a + b)).toBeCloseTo(wide('eb-garamond-latin', 'Site') + gap + wide('eb-garamond-latin', 'Engineer'), 1);
-  const ar = await pdfOf('cairo-arabic', (w) => { w.draw('مهندسة', 200, 60, 20, true, true); w.draw('مدنية', 200 - gap - wide('cairo-arabic', 'مدنية'), 60, 20, true, false); });
+  const ar = await pdfOf('cairo-arabic', (w) => { w.draw('مهندسة', 200, 60, 20, 0, true, true); w.draw('مدنية', 200 - gap - wide('cairo-arabic', 'مدنية'), 60, 20, 0, true, false); });
   expect(await words(ar)).toEqual([['مهندسة', 'مدنية']]);
-  const alone = async (space: boolean) => picture(await pdfOf('cairo-arabic', (w) => w.draw('مهندسة', 200, 60, 20, true, space)), 0);
-  expect(difference(await alone(true), await alone(false))).toBe(0);      // the letters stay at their place
+  const alone = async (space: boolean) => picture(await pdfOf('cairo-arabic', (w) => w.draw('مهندسة', 200, 60, 20, 0, true, space)), 0);
+  expect(difference(await alone(true), await alone(false)).page).toBe(0);      // the letters stay at their place
 });
 
 test('hidden letters are read and not seen', async () => {
@@ -59,7 +60,7 @@ test('hidden letters are read and not seen', async () => {
 });
 
 test('one hidden letter alone is read by both programs', async () => {
-  const pdf = await pdfOf('eb-garamond-latin', (w) => { w.draw('Zo', 20, 60, 20, false, true); w.hidden('✓', 60, 60, 20, 20, false); });
+  const pdf = await pdfOf('eb-garamond-latin', (w) => { w.draw('Zo', 20, 60, 20, 0, false, true); w.hidden('✓', 60, 60, 20, 20, false); });
   expect((await words(pdf)).flat()).toEqual(['Zo', '✓']);
   expect(await letters(pdf)).toEqual([lettersOf(['Zo', '✓'])]);
 });

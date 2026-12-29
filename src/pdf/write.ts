@@ -13,10 +13,11 @@ const SHARP = 3;                             // points of a picture for each pix
 const paint = (colour: string): [string, number] => [colour.slice(0, 7), colour.length > 7 ? parseInt(colour.slice(7), 16) / 255 : 1];
 
 /* letters that none of our fonts has, such as an emoji, as the device draws them */
-async function pictureOf(mark: Extract<Mark, { kind: 'text' }>): Promise<{ bytes: ArrayBuffer; x: number; y: number; width: number; height: number }> {
+async function pictureOf(mark: Extract<Mark, { kind: 'text' }>, lang: string): Promise<{ bytes: ArrayBuffer; x: number; y: number; width: number; height: number }> {
   const canvas = document.createElement('canvas'), { size } = mark;
   canvas.width = Math.ceil((mark.width + 2 * size) * SHARP); canvas.height = Math.ceil(3 * size * SHARP);
   const brush = canvas.getContext('2d')!;
+  if ('lang' in brush) brush.lang = lang;      // the device chooses its font by the language too
   brush.scale(SHARP, SHARP); brush.font = mark.css; brush.direction = mark.rtl ? 'rtl' : 'ltr'; brush.textAlign = 'left'; brush.fillStyle = mark.colour;
   brush.fillText(mark.text, size, 2 * size);
   const file = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
@@ -44,8 +45,8 @@ export async function writePdf(pages: Mark[][], info: { title: string; lang: 'ar
     doc.scale(A4 / WIDE);
     for (const m of marks) switch (m.kind) {
       case 'text': {
-        if (m.font) { const writer = await writerOf(m.font); fill(m.colour); writer.draw(m.text, m.x, m.y, m.size, m.rtl, m.space); break; }
-        const p = await pictureOf(m), writer = writers.values().next().value ?? (await writerOf({ key: SPARE, part: 'latin', weight: 400, italic: false }));
+        if (m.font) { const writer = await writerOf(m.font); fill(m.colour); writer.draw(m.text, m.x, m.y, m.size, m.width, m.rtl, m.space); break; }
+        const p = await pictureOf(m, info.lang), writer = writers.values().next().value ?? (await writerOf({ key: SPARE, part: 'latin', weight: 400, italic: false }));
         doc.image(p.bytes, p.x, p.y, { width: p.width, height: p.height });
         const room = m.space ? m.size / 4 : 0;
         writer.hidden(m.text + (m.space ? ' ' : ''), m.rtl ? m.x - room : m.x, m.y, m.size, m.width + room, m.rtl);

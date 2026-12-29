@@ -48,6 +48,24 @@ for (const font of ['plex', 'cairo', 'naskh', 'amiri']) test(`digits, signs and 
   await lab(page); await same(page, cv, 0, !(browserName === 'webkit' && font === 'naskh'));
 });
 
+/* Both directions in one line. As the name, because a bracket that faces the wrong way is easy to see only when it is big.
+   Not in Plex: near Arabic words Chrome draws its digits a little lower, and Safari and the PDF do not */
+const MIXED: [Lang, string][] = [
+  [1, 'Accountant at شركة النيل (مصر) for two years'], [1, 'In (النيل) [مصر] 2024'], [1, 'مصر 2022 (Cairo)'], [1, 'At مدرسة «النور» - 5 years'], [1, 'شركة النيل - Cairo (مصر)'],
+  [0, 'سنة 2022 (Cairo)'], [0, 'حاصل على 7.5 (IELTS)'], [0, '0100 555 0134 (WhatsApp)'], [0, 'شركة 2024 [Nile Co]'], [0, 'دورة 2023 «Excel»'], [0, 'أقل من 5 <SLA>'], [0, 'Cairo (مصر) 2022'], [0, 'هاتف \u200e(+20) 100 555'], [0, 'لغة C++ (خمس سنوات) {Qt}'], [0, 'نسبة 95% (KPI)'], [0, 'خبرة ≥ 5 سنوات'], [0, 'معدل 3 ≤ GPA']
+];
+for (const [lang, line] of MIXED) test(`mixed: ${line}`, async ({ page, browserName }) => {
+  await lab(page);
+  for (const font of lang ? ['plexe', 'tinos', 'mont'] : ['cairo', 'amiri', 'naskh']) await same(page, { ...named(lang ? '' : line, lang ? line : ''), look: { template: 'clear', changes: { [lang ? 'fontEn' : 'fontAr']: font, namePlus: 16 } } }, lang, !(browserName === 'webkit' && font === 'naskh'));
+});
+
+test('strong words between brackets, in both directions', async ({ page }) => {
+  const strong = (before: string, word: string, after: string) => bullets([{ text: before }, { text: word, bold: true }, { text: after }]);
+  await lab(page);
+  await same(page, { ...withJob({ text: [[], strong('Accountant at شركة النيل (', 'مصر', ') for two years')] }), look: { template: 'clear', changes: { fontEn: 'tinos', text: 13 } } }, 1);
+  await same(page, { ...withJob({ text: [strong('سنة 2022 (', 'Cairo', ')'), []] }), look: { template: 'clear', changes: { fontAr: 'amiri', text: 13 } } }, 0);
+});
+
 test('without internet and without the font it says so', async ({ page, context }) => {
   const make = () => page.evaluate((cv) => window.lab.pdf(cv, 0).catch((e: Error) => e.name), E2);
   await lab(page); await context.setOffline(true);
