@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { valuesOf } from '../../src/cv/look.ts';
 import { lists } from '../../src/lists/index.ts';
-import { fresh, kept, load, press } from '../help/app.ts';
+import { fresh, kept, load, open, press } from '../help/app.ts';
 import { E1, named } from '../help/cvs.ts';
 
 const narrow = (page: Page) => page.viewportSize()!.width < 900;
@@ -112,4 +112,13 @@ test('a small picture shows what a press gives', async ({ page }) => {
   const classic = page.getByRole('button', { name: 'Classic', exact: true }).locator('.sheet');
   await expect(classic.locator('.t-mid').first()).toHaveCSS('color', 'rgb(11, 110, 117)');
   await expect(classic.locator('.t-box')).toHaveCount(0);
+});
+
+/* the styles of the screens must not reach into the pictures */
+test('the small pictures are drawn like the page', async ({ page }) => {
+  const wrong = () => page.locator('.small .sheet').evaluateAll((all) => all.flatMap((sheet) => [['h1:not(.no)', '--nz'], ['h2', '--hz'], ['.job', '--jz']].flatMap(([part, size]) => [...sheet.querySelectorAll(part)].filter((x) => Math.abs(parseFloat(getComputedStyle(x).fontSize) - parseFloat(getComputedStyle(sheet).getPropertyValue(size))) > 0.1).map((x) => `${x.tagName} ${getComputedStyle(x).fontSize}`))));
+  await open(page); await press(page, 'New CV'); await page.locator('.small .sheet').nth(3).waitFor();
+  expect(await wrong()).toEqual([]);
+  await load(page, E1); await press(page, 'Design'); await page.locator('.small .sheet').first().waitFor();
+  expect(await wrong()).toEqual([]);
 });
