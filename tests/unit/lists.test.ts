@@ -2,12 +2,18 @@ import { globSync } from 'node:fs';
 import { basename } from 'node:path';
 import { expect, test } from 'vitest';
 import { checkFiles, checkLists } from '../../src/lists/check.ts';
+import names from '../../src/lists/font-names.json';
 import { lists, type Lists } from '../../src/lists/index.ts';
 
 const broken = (change: (l: Lists) => void) => { const l = structuredClone(lists); change(l); return checkLists(l); };
 const files = new Set(globSync('node_modules/@fontsource/*/files/*.woff').map((f) => basename(f)));
 
 test('every line of every list is right', () => expect([...checkLists(lists), ...checkFiles(lists, files)]).toEqual([]));
+
+test('every font has its name drawn', () => {
+  expect(Object.keys(names)).toEqual(lists.fonts.flat().map((f) => f.key));
+  for (const { width, path } of Object.values(names)) { expect(width).toBeGreaterThan(20); expect(path).toMatch(/^M[-\d .MLQCZ]+$/); }
+});
 
 test('nothing of the design is missing', () => expect([lists.kinds, lists.details, lists.fonts[0], lists.fonts[1], lists.colours, lists.templates, lists.titles, lists.sizes, lists.layout].map((x) => x.length)).toEqual([15, 9, 12, 12, 10, 10, 7, 7, 9]));
 

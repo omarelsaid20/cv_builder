@@ -11,10 +11,10 @@ type Draw = { lang: Lang; v: Values; side: boolean; open?: Part | null };
 const comma = (lang: Lang) => (lang ? ', ' : '، ');
 const lit = (part: Part, open: Part | null | undefined) => (part === open ? 'on' : undefined);
 
-/* The lines beside a title are elements of their own, so that the PDF part finds them. */
-export function Title({ name, v, side }: { name: string; v: Values; side: boolean }): ReactNode {
-  const form = side && v.titles === 'margin' ? 'plain' : v.titles;
-  return <h2 className={`t-${form}`}>{form === 'mid' && <i className="rule" />}<span>{name}</span>{form === 'mid' && <i className="rule" />}{form === 'short' && <i className="bar" />}</h2>;
+/* The lines beside a title are elements of their own, so that the PDF part finds them. demo: in a button of the Design tab */
+export function Title({ name, v, side, demo }: { name: string; v: Values; side: boolean; demo?: true }): ReactNode {
+  const form = side && v.titles === 'margin' ? 'plain' : v.titles, Tag = demo ? 'span' : 'h2';
+  return <Tag className={`t-${form}`}>{form === 'mid' && <i className="rule" />}<span>{name}</span>{form === 'mid' && <i className="rule" />}{form === 'short' && <i className="bar" />}</Tag>;
 }
 
 const spans = (block: Block) => block.spans.map((s, i) => {

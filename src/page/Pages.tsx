@@ -1,5 +1,6 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { valuesOf } from '../cv/look.ts';
+import { setTemplate } from '../cv/rules.ts';
 import { sectionShows } from '../cv/shows.ts';
 import type { Cv, Lang, Part } from '../cv/types.ts';
 import { lists, type Values } from '../lists/index.ts';
@@ -117,6 +118,6 @@ export const Small = memo(function Small({ cv, lang, width, template }: { cv: Cv
     watch.observe(box.current!);
     return () => watch.disconnect();
   }, [near]);
-  const drawn = useMemo(() => (template ? { ...cv, look: { ...cv.look, template } } : cv), [cv, template]);
+  const drawn = useMemo(() => (template ? { ...cv, look: setTemplate(cv.look, template) } : cv), [cv, template]);
   return <div className="small" ref={box} aria-hidden="true" style={{ width, height: (width * HIGH) / WIDE }}>{near && <Safe key={drawn.id + drawn.look?.template}><Sheets cv={drawn} lang={lang} scale={width / WIDE} first /></Safe>}</div>;
 });

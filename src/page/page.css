@@ -45,15 +45,15 @@
 .sheet .side .ct{margin:0}
 .sheet .side .ct span,.sheet .side li,.sheet .side .fx{overflow-wrap:anywhere}
 
-/* titles of sections */
+/* titles of sections, also in the buttons of the Design tab */
 .sheet h2{font-family:var(--hf);font-size:var(--hz);font-weight:700;line-height:1.35;margin-bottom:calc(var(--fs)*.45)}
-.sheet .t-line{color:var(--c);border-bottom:1.5px solid var(--c);padding-bottom:2px}
-.sheet .t-over{border-top:2px solid var(--c);padding-top:4px}
-.sheet .bar{display:block;width:2.2em;height:3px;background:var(--c);margin-top:3px}
-.sheet .t-box{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);padding:3px 10px}
-.sheet .t-mid{display:flex;align-items:center;gap:14px;color:var(--c)}
-.sheet .rule{flex:1;border-top:1px solid;opacity:.6}
-.sheet .t-plain,.sheet .t-margin{color:var(--c)}
+:is(.sheet,.demo) .t-line{color:var(--c);border-bottom:1.5px solid var(--c);padding-bottom:2px}
+:is(.sheet,.demo) .t-over{border-top:2px solid var(--c);padding-top:4px}
+:is(.sheet,.demo) .bar{display:block;width:2.2em;height:3px;background:var(--c);margin-top:3px}
+:is(.sheet,.demo) .t-box{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);padding:3px 10px}
+:is(.sheet,.demo) .t-mid{display:flex;align-items:center;gap:14px;color:var(--c)}
+:is(.sheet,.demo) .rule{flex:1;border-top:1px solid;opacity:.6}
+:is(.sheet,.demo) .t-plain,:is(.sheet,.demo) .t-margin{color:var(--c)}
 
 /* entries */
 .sheet .next{margin-top:calc(var(--sg)*.6)}

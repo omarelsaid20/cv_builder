@@ -6,6 +6,7 @@ import { Icon, type IconName } from '../page/icons.tsx';
 import { Pages, WIDE } from '../page/Pages.tsx';
 import { usePlace, type Place, type Tab } from '../state/places.ts';
 import { AddSection, Content } from './Content.tsx';
+import { Design, type Group } from './Design.tsx';
 import { Form } from './Form.tsx';
 import { LangSwitch, nameOf, Notice, NotKept, useApp, useWide } from './parts.tsx';
 
@@ -61,6 +62,9 @@ export function Editor(): ReactNode {
   useLayoutEffect(() => { app.amend((now) => tidy(now, open)); }, [open]);
   useLayoutEffect(() => () => app.amend((now) => tidy(now)), []);
 
+  /* stays while one looks at Preview */
+  const [group, setGroup] = useState<Group>('template');
+
   /* the list comes back where it was, with the focus on the card whose form was open */
   const list = useRef<{ top: number; part?: Part }>({ top: 0 });
   useLayoutEffect(() => { if (open) list.current.part = open; }, [open]);
@@ -75,7 +79,7 @@ export function Editor(): ReactNode {
   const tabs = <nav className="tabs">{TABS.slice(0, wide ? 2 : 3).map((x) => (
     <button key={x.tab} type="button" aria-current={tab === x.tab ? 'page' : undefined} onClick={() => choose(x.tab)}><Icon name={x.icon} /><span>{t(x.text)}</span></button>
   ))}</nav>;
-  const panel = open ? <Form key={open + lang} part={open} close={back} /> : tab === 'content' ? <Content place={list} show={show} add={() => go(at({ sheet: 'add' }))} /> : null;
+  const panel = open ? <Form key={open + lang} part={open} close={back} /> : tab === 'content' ? <Content place={list} show={show} add={() => go(at({ sheet: 'add' }))} /> : <Design group={group} setGroup={setGroup} />;
 
   return <div className={`app ${wide ? 'wide' : 'narrow'}`}>
     <h1 className="unseen" tabIndex={-1}>{nameOf(cv, lang) || t('noname')}</h1>
