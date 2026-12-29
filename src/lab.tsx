@@ -11,6 +11,7 @@ import { loadFonts, needsOf } from './page/fonts.ts';
 import { Pages, WIDE } from './page/Pages.tsx';
 import { loadedPdf } from './pdf/load.ts';
 import { createApp, type App } from './state/app.ts';
+import { save } from './state/save.ts';
 import { openStore } from './state/store.ts';
 
 const root = createRoot(document.getElementById('root')!);
@@ -58,13 +59,6 @@ window.lab = lab;
 /* What the owner uses on a phone. The tests open the page with ?plain, without this. */
 let base: ReturnType<typeof openDB> | undefined;
 const words = () => (base ??= openDB('cv-trial', 1, { upgrade: (db) => { db.createObjectStore('words'); } }));
-
-function save(file: Blob, name: string) {
-  const link = document.createElement('a'), to = URL.createObjectURL(file);
-  link.href = to; link.download = name;
-  document.body.append(link); link.click(); link.remove();
-  setTimeout(() => URL.revokeObjectURL(to), 60_000);
-}
 
 function Trial(): ReactNode {
   const [which, setWhich] = useState(0), [lang, setLang] = useState<Lang>(0), [template, setTemplate] = useState('clear'), [font, setFont] = useState('');

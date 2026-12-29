@@ -7,6 +7,7 @@ import { Pages, WIDE } from '../page/Pages.tsx';
 import { usePlace, type Place, type Tab } from '../state/places.ts';
 import { AddSection, Content } from './Content.tsx';
 import { Design, type Group } from './Design.tsx';
+import { Download } from './Download.tsx';
 import { Form } from './Form.tsx';
 import { LangSwitch, nameOf, Notice, NotKept, useApp, useWide } from './parts.tsx';
 
@@ -101,6 +102,7 @@ export function Editor(): ReactNode {
     </main>
     {!wide && (open ? <div className="foot"><button type="button" className="go" onClick={back}>{t('done')}</button><button type="button" className="alt" onClick={() => go(at({ tab: 'preview', lit: open }))}>{t('view')}</button></div> : tabs)}
     {place.sheet === 'add' && <AddSection close={back} show={(part) => swap(at({ tab: 'content', open: part }))} />}
+    {place.sheet === 'download' && <Download close={back} />}
     <Notice />
   </div>;
 }

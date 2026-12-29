@@ -10,6 +10,7 @@ import { TEXTS } from '../texts.ts';
 export type FontPart = 'arabic' | 'latin' | 'latin-ext';
 export type FontNeed = { key: string; part: FontPart; weight: 400 | 700; italic: boolean };      // key of a font in the list
 export class NeedsInternet extends Error { name = 'NeedsInternet'; }
+export class FontMissing extends NeedsInternet {}
 
 /* Fixed, so that every browser takes a letter from the same file. The space is in the Arabic list on purpose: the Arabic files hold a space, but no digits. */
 export const LETTERS: Record<FontPart, string> = {
@@ -109,7 +110,7 @@ async function load(url: string): Promise<ArrayBuffer> {
   const kept = await box?.match(url).catch(() => undefined);
   if (kept) return kept.arrayBuffer();
   const answer = await fetch(url).catch(() => undefined);
-  if (!answer?.ok) throw new NeedsInternet();
+  if (!answer?.ok) throw new FontMissing();
   await box?.put(url, answer.clone()).catch(() => undefined);      // a full disk is no reason to stop
   return answer.arrayBuffer();
 }
