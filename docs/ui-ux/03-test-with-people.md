@@ -1,8 +1,8 @@
 # Test with friends
 
-*Changed on 24 December 2026 for [the second design](02-design.md). It goes with [the user flow](01-user-flow.md).*
+*Changed on 30 December 2026: friends now use the real website, not the model. It goes with [the user flow](01-user-flow.md).*
 
-We want to know three things before we build:
+We want to know three things:
 
 1. Can people with different jobs make a CV alone?
 2. Can they make it look the way they want?
@@ -10,16 +10,16 @@ We want to know three things before we build:
 
 ## The page they use
 
-[The test model](https://claude.ai/artifact/M2c58cmWGa7CSXHR4xLfNo) is a page of its own. It is private until the owner shares it.
+The real website. The owner puts it online first ([how](../../README.md#put-it-online)), and then sends the link.
 
-- **Simplest way:** open it on your own phone and hand the phone over.
-- **On their phone:** share the page from claude.ai, and send the link. First open the link on a phone that is not signed in, to see that it works.
+- **On their phone:** send the link. Ask them to open it in Safari or Chrome.
+- **Before it is online:** open it on your own phone over Wi-Fi ([how](04-phone-trial.md#on-the-same-wi-fi)), and hand the phone over.
 
 Good to know:
 
-- It makes no real files and keeps nothing. What people type is gone when the page closes.
-- "Open a saved file" does nothing yet.
-- We tested it with a program in Chrome. **Try it yourself on one Android phone and one iPhone first.**
+- It makes real PDFs, and it keeps the CV on that phone only. We never see it.
+- On a phone that is not theirs, delete the CV together at the end. It may hold a real name and a real number.
+- A program tested it, and no person has. **Try it yourself on one Android phone and one iPhone first.** [What was checked, and what was not](05-check.md)
 
 ## Who
 
@@ -31,7 +31,7 @@ Test 5 people first and fix what stopped them. Then test 5 more.
 
 ## With each person, 30 minutes
 
-### 1. Before the model
+### 1. Before the website
 
 Ask, and let them talk:
 
@@ -65,11 +65,12 @@ Do not explain a screen. If they ask, say: "What would you do if I were not here
 
 If they said they need both languages, ask them to make the same CV in the other one. Watch if they find the switch and the button that shows what is missing.
 
-### 4. After the model
+### 4. After the website
 
 1. Where is your CV now? What happens if you lose this phone?
-2. What was hard? What did you look for and not find?
-3. Would you send this CV to an employer? Why, or why not?
+2. Open the PDF. Is it what you saw on the screen?
+3. What was hard? What did you look for and not find?
+4. Would you send this CV to an employer? Why, or why not?
 
 ### 5. FlowCV, with 5 of the 10
 
@@ -108,6 +109,6 @@ Watch these places closely:
 | Fewer than 8 | Fix what stopped them, then test 5 new people |
 | The same problem stops 2 people | Fix it, whatever the total is |
 | Somebody misses a section, a font or a template | Add it to the list. This is the easy part |
-| Most people would use FlowCV next time | Stop and read [what would change our mind](../business/01-market.md#what-would-change-our-mind) before we build |
+| Most people would use FlowCV next time | Stop and read [what would change our mind](../business/01-market.md#what-would-change-our-mind) before we build more |
 
-Give Claude the filled table. It changes the design, and then the build plan.
+Give Claude the filled table. It says what we repair first.

@@ -1,10 +1,10 @@
 # Trial on real phones
 
-*Written on 25 December 2026. It goes with [the build plan](../superpowers/plans/2026-12-25-cv-builder-test-version.md), Task 7.*
+*Written on 25 December 2026, changed on 30 December 2026: the website itself is ready to try too.*
 
 Our tests run in Chrome and in Safari's engine on a computer. They cannot show what a real phone does with a PDF, a download or saved data. This trial can. It takes one Android phone and one iPhone.
 
-**Stage 2 starts after this trial** and after the test with friends, or when the owner says to go on.
+**Do this trial before friends get the link.** The owner chose to build the website first.
 
 ## Open the page
 
@@ -21,7 +21,8 @@ Our tests run in Chrome and in Safari's engine on a computer. They cannot show w
    ```
 
 2. It prints addresses. Open the one that starts with `http://192.168.` or `http://10.` on the phone, with `lab` at the end, for example `http://192.168.1.5:4173/lab`.
-3. Windows may ask to allow Node on the network. The owner decides. Without it, phones cannot open the page.
+3. **The same address without `lab` opens the website itself.** Its list is at the end of [what to try](#the-website).
+4. Windows may ask to allow Node on the network. The owner decides. Without it, phones cannot open the page.
 
 ### For links inside WhatsApp and other apps
 
@@ -48,7 +49,7 @@ Write the answer for each phone. The last line of the page shows the name of the
 | Save a word, close the browser, open the page again | The word is still there | | |
 | Type numbers in "أرقام من لوحة المفاتيح" with the Arabic keyboard | Any answer is fine. Write down which one the page shows | | |
 
-Then the same page from a link inside the apps you use:
+Then the same page from a link inside the apps you use. This needs an address on the internet:
 
 | App | Phone | The page opens | The PDF downloads | The saved word is there after closing |
 |---|---|---|---|---|
@@ -58,6 +59,21 @@ Then the same page from a link inside the apps you use:
 | Facebook or Messenger | iPhone | | | |
 | Instagram | Android | | | |
 | Instagram | iPhone | | | |
+
+### The website
+
+| Try | It is right when | Android | iPhone |
+|---|---|---|---|
+| Make a CV from "سيرة جديدة" to the PDF, with a photo from the camera | Nothing stops you, and the photo stands straight | | |
+| Open a job and type, with the keyboard open | You see the field, and the button "تم" is easy to find | | |
+| Move a section with your finger, by its dots | It goes where you let it go | | |
+| Hold the phone sideways | Everything can be reached | | |
+| Close the browser and open the website again | The CV is still there | | |
+| "حفظ ملف للتعديل لاحقاً", send the file to a computer, and open it there | The PDF there looks the same | | |
+| Make the text of the phone very large | Everything can be read and tapped | | |
+| Turn on TalkBack or VoiceOver, and add one job | You hear the name of every button and field | | |
+
+Then make one PDF in Samsung Internet and one in Firefox. Nobody has opened the website in them yet.
 
 ## What the answers change
 

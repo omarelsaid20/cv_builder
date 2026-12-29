@@ -115,8 +115,8 @@ We move to the next phase when the result is true, not on a date.
 | Phase | Result we want | Move on when |
 |---|---|---|
 | **1. Business** | We agree on who, what and why | The owner approves these documents |
-| **2. UI/UX** (now) | People understand the design before we build it | The owner approves the second design (done on 24 December 2026), and 8 of 10 friends finish a CV in the test model |
-| **3. Technology** (now) | We know the hard part works | The stack is chosen (done on 25 December 2026), and the Arabic PDF trial passes on Android and iPhone |
-| **4. Test version** | Friends and acquaintances make real CVs alone | Features 1 to 9 work, and 8 of 10 testers finish without help |
+| **2. UI/UX** | People understand the design before we build it | The owner approves the second design (done on 24 December 2026), and 8 of 10 friends finish a CV. The owner chose to build first, so they try the real website |
+| **3. Technology** | We know the hard part works | The stack is chosen (done on 25 December 2026), and the Arabic PDF trial passes on Android and iPhone |
+| **4. Test version** (now) | Friends and acquaintances make real CVs alone | Features 1 to 9 work, and 8 of 10 testers finish without help |
 | **5. Add good things** | It gets better with what people ask for | No end. New templates, fonts and sections come first, because they are easy to add |
 | **6. Public launch** (only if the owner wants it) | Anyone can use it | The legal pages, a lawyer's check and 10 sample CV pages are ready |

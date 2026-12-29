@@ -62,8 +62,10 @@ UI/UX:
 1. [User flow and screen rules](../ui-ux/01-user-flow.md)
 2. [The design](../ui-ux/02-design.md)
 3. [Test with friends](../ui-ux/03-test-with-people.md)
-4. [Test model](https://claude.ai/artifact/M2c58cmWGa7CSXHR4xLfNo) (private until the owner shares it), also [as a file](../ui-ux/test-model.html)
-5. [The first design](../ui-ux/first-design/02-design.md) and [its screens](https://claude.ai/artifact/4uZNtG6QiVaRaLYsNW5kZF), to look back at
+4. [Trial on real phones](../ui-ux/04-phone-trial.md)
+5. [The check of the test version](../ui-ux/05-check.md)
+6. [Test model](https://claude.ai/artifact/M2c58cmWGa7CSXHR4xLfNo) (private until the owner shares it), also [as a file](../ui-ux/test-model.html)
+7. [The first design](../ui-ux/first-design/02-design.md) and [its screens](https://claude.ai/artifact/4uZNtG6QiVaRaLYsNW5kZF), to look back at
 
 Building:
 
@@ -78,5 +80,9 @@ Only before a public launch: which country comes first, how much you can pay eac
 
 ## Next step
 
-1. **The owner tries the test page on an Android phone and an iPhone.** [The list](../ui-ux/04-phone-trial.md) has the steps. The owner approved [the build plan](../superpowers/plans/2026-12-25-cv-builder-test-version.md#for-the-owner) on 25 December 2026, and stage 1, the page and the PDF, is built.
-2. **5 friends try [the test model](https://claude.ai/artifact/M2c58cmWGa7CSXHR4xLfNo).** This can happen at the same time. [The guide](../ui-ux/03-test-with-people.md) has the steps, the questions and a table to fill in.
+The test version is built, on this computer only. [What was checked, and what was not](../ui-ux/05-check.md).
+
+1. **The owner tries it** on an Android phone and an iPhone. [The list](../ui-ux/04-phone-trial.md) has the steps.
+2. **Somebody who reads both languages checks every text.**
+3. **The owner chooses the name** and [puts the website online](../../README.md#put-it-online).
+4. **5 friends make a real CV.** [The guide](../ui-ux/03-test-with-people.md) has the steps, the questions and a table to fill in.
