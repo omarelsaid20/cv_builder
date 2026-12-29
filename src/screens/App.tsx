@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { Safe } from '../page/Safe.tsx';
 import type { App as Actions } from '../state/app.ts';
 import { usePlace } from '../state/places.ts';
 import { Editor } from './Editor.tsx';
 import { Home } from './Home.tsx';
-import { Safe, Shared, useApp } from './parts.tsx';
+import { Shared, useApp } from './parts.tsx';
 import { Pick } from './Pick.tsx';
 import './screens.css';
 

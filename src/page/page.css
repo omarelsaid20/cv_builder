@@ -104,7 +104,8 @@
 .sheet .ghost .keep>i:nth-last-of-type(2){width:88%}
 .sheet .ghost .keep>i:last-of-type{width:62%}
 .sheet .side.full .ghost .keep>i{background:rgba(255,255,255,.25)}
-.live [data-part]{cursor:pointer}
+.live .win{pointer-events:none}              /* it also lies over the header */
+.live [data-part]{cursor:pointer;pointer-events:auto}
 .live [data-part]:hover{background:#E8F4FF;box-shadow:0 0 0 6px #E8F4FF}
 .sheet .on,.live .on:hover{background:#9FD2FF;box-shadow:0 0 0 6px #9FD2FF}
 .live .side.full [data-part]:hover{background:rgba(255,255,255,.12);box-shadow:0 0 0 6px rgba(255,255,255,.12)}

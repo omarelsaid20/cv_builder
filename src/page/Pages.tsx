@@ -1,4 +1,4 @@
-import { Component, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { valuesOf } from '../cv/look.ts';
 import { sectionShows } from '../cv/shows.ts';
 import type { Cv, Lang, Part } from '../cv/types.ts';
@@ -8,6 +8,7 @@ import { cuts, measure, type Cut } from './breaks.ts';
 import { loadFonts, needsOf, stackOf } from './fonts.ts';
 import { Contacts, Head, Photo } from './Head.tsx';
 import './page.css';
+import { Safe } from './Safe.tsx';
 import { Section, Title } from './Section.tsx';
 
 export const WIDE = 794, HIGH = 1123;         // A4 at 96 dots per inch
@@ -107,14 +108,7 @@ export function Pages({ pick, ...look }: Omit<Look, 'first'> & { pick?: (part: P
   return <div className="live" onClick={press}><Sheets {...look} /></div>;
 }
 
-/* A page that cannot be drawn is a white sheet, and the rest of the screen stays. */
-class Safe extends Component<{ children: ReactNode }, { broken: boolean }> {
-  state = { broken: false };
-  static getDerivedStateFromError() { return { broken: true }; }
-  render() { return this.state.broken ? null : this.props.children; }
-}
-
-/* The first page, for small pictures. A white sheet until it is near the screen and its fonts are loaded. template: with another template */
+/* The first page, for small pictures. A white sheet until it is near the screen and its fonts are loaded, and when it cannot be drawn. template: with another template */
 export const Small = memo(function Small({ cv, lang, width, template }: { cv: Cv; lang: Lang; width: number; template?: string }): ReactNode {
   const box = useRef<HTMLDivElement>(null), [near, setNear] = useState(false);
   useEffect(() => {
@@ -124,5 +118,5 @@ export const Small = memo(function Small({ cv, lang, width, template }: { cv: Cv
     return () => watch.disconnect();
   }, [near]);
   const drawn = useMemo(() => (template ? { ...cv, look: { ...cv.look, template } } : cv), [cv, template]);
-  return <div className="small" ref={box} aria-hidden="true" style={{ width, height: (width * HIGH) / WIDE }}>{near && <Safe key={drawn.id + drawn.look.template}><Sheets cv={drawn} lang={lang} scale={width / WIDE} first /></Safe>}</div>;
+  return <div className="small" ref={box} aria-hidden="true" style={{ width, height: (width * HIGH) / WIDE }}>{near && <Safe key={drawn.id + drawn.look?.template}><Sheets cv={drawn} lang={lang} scale={width / WIDE} first /></Safe>}</div>;
 });

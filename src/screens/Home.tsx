@@ -3,10 +3,10 @@ import { useState, type ChangeEvent, type ReactNode } from 'react';
 import { EXAMPLES } from '../cv/examples.ts';
 import { fromFile } from '../cv/file.ts';
 import type { Cv } from '../cv/types.ts';
-import { HIGH, Small, WIDE } from '../page/Pages.tsx';
+import { Small } from '../page/Pages.tsx';
 import { inApp } from '../state/device.ts';
 import { usePlace } from '../state/places.ts';
-import { LangSwitch, nameOf, Notice, NotKept, Safe, useApp, useWide } from './parts.tsx';
+import { LangSwitch, nameOf, Notice, NotKept, useApp, useWide } from './parts.tsx';
 
 const LARGEST = 5 * 1024 * 1024;
 
@@ -34,7 +34,7 @@ function Card({ cv, width, mine }: { cv: Cv; width: number; mine?: true }): Reac
   const { app, lang, t } = useApp(), { go } = usePlace(), name = nameOf(cv, lang) || t('noname'), job = cv.me?.job?.[lang]?.trim();
   return <li style={{ width }}>
     <button type="button" className="sheetb" onClick={() => go({ screen: 'edit', cv: cv.id, tab: mine ? 'content' : 'design' })}>
-      <Safe instead={<div className="small" style={{ width, height: width * HIGH / WIDE }} />}><Small cv={cv} lang={lang} width={width} /></Safe><b className="who">{name}</b>{job && <span>{job}</span>}
+      <Small cv={cv} lang={lang} width={width} /><b className="who">{name}</b>{job && <span>{job}</span>}
     </button>
     {mine && <div className="two">
       <button type="button" aria-label={`${t('copy')}: ${name}`} onClick={() => app.copy(cv.id)}>{t('copy')}</button>

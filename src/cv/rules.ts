@@ -1,11 +1,11 @@
 /* The rules for a CV in two languages. The numbers are in docs/ui-ux/02-design.md, "Exact rules". */
 import type { Values } from '../lists/index.ts';
+import { put } from './change.ts';
 import { asText } from './rich.ts';
 import { itemShows, kindOf, sectionShows } from './shows.ts';
 import type { Both, Cv, Item, Lang, Look, Me, Part, Section } from './types.ts';
 
 const other = (lang: Lang): Lang => (lang ? 0 : 1);
-const set = <T>(both: Both<T>, lang: Lang, value: T): Both<T> => (lang ? [both[0], value] : [value, both[1]]);
 
 /* the words of a part in one language, by the place where they stand */
 function wordsOf(part: Me | Section | Item, lang: Lang): Map<string, string> {
@@ -21,12 +21,12 @@ export function mark<P extends Me | Section | Item>(now: P, start: P, lang: Lang
   const shared = new Set('items' in now ? now.items.filter((x) => x.title[0] === x.title[1]).map((x) => x.id) : []);
   const here = wordsOf(now, lang), there = [...wordsOf(now, other(lang))].some(([place, text]) => text && !shared.has(place));
   const moved = [...wordsOf(start, lang)].some(([place, text]) => text && here.has(place) && here.get(place) !== text && !shared.has(place));
-  const check = set(start.check, lang, false);
-  return { ...now, check: !start.check[lang] && there && moved ? set(check, other(lang), true) : check };
+  const check = put(start.check, lang, false);
+  return { ...now, check: !start.check[lang] && there && moved ? put(check, other(lang), true) : check };
 }
 
 /* "Yes, it is right" */
-export const confirm = <P extends { check: Both<boolean> }>(part: P, lang: Lang): P => ({ ...part, check: set(part.check, lang, false) });
+export const confirm = <P extends { check: Both<boolean> }>(part: P, lang: Lang): P => ({ ...part, check: put(part.check, lang, false) });
 
 const latin = (text: string): string => (/[A-Za-z]/.test(text) && !/[\u0600-\u06ff]/.test(text) ? text : '');
 
