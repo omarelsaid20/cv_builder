@@ -34,11 +34,11 @@ The browsers of the tests are downloaded once with `npx playwright install chrom
 
 ## Put it online
 
-```powershell
-npm run build
-```
+The website is at https://my-cv-builder.pages.dev. It is a Cloudflare Pages project with the name `my-cv-builder`, connected to the GitHub repository.
 
-The folder `dist` is the whole website. In Cloudflare: Workers & Pages, create an application by dragging files, and drop `dist`. The file `_headers` in it holds the safety rules, and it asks search engines not to list the test version.
+**Every push to `main` puts the new version online by itself.** So run the tests first. Cloudflare runs `npm run build` and takes the folder `dist`, with the version of Node in `.node-version`. The file `_headers` in `dist` holds the safety rules, and it asks search engines not to list the test version.
+
+The address must stay the same: people's CVs are saved in their browser under this address.
 
 `dist-test` is not for friends: it also holds the pages of the tests. Only [the phone trial](docs/ui-ux/04-phone-trial.md) uses it.
 
