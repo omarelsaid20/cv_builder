@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import type { Cv } from '../../src/cv/types.ts';
+import { newItem, newSection } from '../../src/cv/make.ts';
+import type { Cv, Item, Rich } from '../../src/cv/types.ts';
 import { field, fresh, kept, load, press } from '../help/app.ts';
 import { E1, E2, HALF, longCv, onlyIn } from '../help/cvs.ts';
 
@@ -121,6 +122,16 @@ test('a changed text', async ({ page }) => {
   await press(page, 'نعم، صحيح'); await press(page, 'تم');
   await expect(button(page, new RegExp(job.title[0]))).toBeVisible();
   await expect(mark).toHaveCount(0);
+});
+
+test('an entry without a title shows its other words in the list', async ({ page }) => {
+  const only = (more: Partial<Item>) => newItem(more), text = (...lines: string[]): Rich => lines.map((x) => ({ spans: [{ text: x }] }));
+  const cv: Cv = { ...onlyIn(E1, 1), sections: [newSection('own', { name: ['', 'Skills'], items: [only({ text: [[], text('Frontend: React', 'Backend: Node.js')] }), only({ city: ['', 'Cairo'] })] }), newSection('projects', { items: [only({ link: 'example.com/work' })] })] };
+  await load(page, cv);
+  const rows = page.locator('.panel .row[data-row^="i:"]');
+  await expect(rows).toHaveText(['Frontend: React Backend: Node.js', 'Cairo', 'example.com/work']);
+  await rows.first().click();
+  await expect(field(page, 'Title')).toBeVisible();
 });
 
 test('a tap on the page', async ({ page }) => {

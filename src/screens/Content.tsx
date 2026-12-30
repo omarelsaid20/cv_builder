@@ -41,8 +41,9 @@ export function Content({ place, show, add }: { place: RefObject<{ top: number; 
 
   function entry(item: Item, section: Section, kind: SectionKind) {
     const part: Part = `i:${section.id}:${item.id}`, [first, second] = [item.title[lang].trim(), item.second[lang].trim()], dates = kind.dates && showRange(item, kind.dates, lang, 'my');
+    const rest = !first && !second && [item.city[lang], asText(item.text[lang]), item.link, item.phone, item.email].find((x) => x.trim());      // so that no row is empty
     return <button key={item.id} type="button" className={`row${item.hidden ? ' off' : ''}`} data-row={part} onClick={() => show(part)}>
-      <span className="w">{(first || second) && <b>{first || second}</b>}{first && second && <span>{second}</span>}{dates && <small>{dates}</small>}{item.hidden && <small>{t('hidden')}</small>}{flag(part, item.check[lang])}</span>
+      <span className="w">{(first || second) && <b>{first || second}</b>}{first && second && <span>{second}</span>}{rest && <span className="cut">{rest}</span>}{dates && <small>{dates}</small>}{item.hidden && <small>{t('hidden')}</small>}{flag(part, item.check[lang])}</span>
     </button>;
   }
 
