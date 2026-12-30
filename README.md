@@ -5,6 +5,7 @@ A free website that makes a CV in Arabic, in English or in both, and downloads i
 - What we build and why: [docs/business](docs/business/README.md)
 - How it looks and works: [the design](docs/ui-ux/02-design.md)
 - What was checked: [the check](docs/ui-ux/05-check.md)
+- What was decided while building, and what is not perfect: [the decisions](docs/ui-ux/06-decisions.md)
 
 ## Run it
 

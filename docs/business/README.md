@@ -64,6 +64,7 @@ UI/UX:
 3. [Test with friends](../ui-ux/03-test-with-people.md)
 4. [Trial on real phones](../ui-ux/04-phone-trial.md)
 5. [The check of the test version](../ui-ux/05-check.md)
+6. [Decisions made while building](../ui-ux/06-decisions.md)
 6. [Test model](https://claude.ai/artifact/M2c58cmWGa7CSXHR4xLfNo) (private until the owner shares it), also [as a file](../ui-ux/test-model.html)
 7. [The first design](../ui-ux/first-design/02-design.md) and [its screens](https://claude.ai/artifact/4uZNtG6QiVaRaLYsNW5kZF), to look back at
 
